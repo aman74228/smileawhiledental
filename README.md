@@ -60,6 +60,8 @@ docs/                  content-gaps.md (checklist) · image-credits.md · photo-
 Missing photos render as branded **photo slots**. To fill one, add the image to `scripts/process-images.mjs` under the slot's name (listed in `docs/content-gaps.md`) and run `npm run images`; every slot with that name fills automatically.
 
 ## WordPress mapping
+Full step-by-step guide: **[docs/wordpress-migration.md](docs/wordpress-migration.md)**.
+
 | Here | WordPress |
 |---|---|
 | `src/sections/*/*.html`, `src/partials/*` | `template-parts/*.php` |
