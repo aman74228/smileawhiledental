@@ -43,9 +43,19 @@ def inline_picture(m):
     url = pick(webp.group(1)) if webp else re.search(r'<img[^>]*src="([^"]+)"', block).group(1)
     uri = data_uri(dist / url.lstrip('/'), 'image/webp')
     img = re.search(r'<img[^>]*>', block).group(0)
+    img = re.sub(r'\ssrcset="[^"]*"', '', img)
     img = re.sub(r'src="[^"]+"', f'src="{uri}"', img)
-    return f'<picture>{img}</picture>'
-html = re.sub(r'<picture>.*?</picture>', inline_picture, html, flags=re.S)
+    return f'{m.group(1)}{img}</picture>'
+html = re.sub(r'(<picture\b[^>]*>).*?</picture>', inline_picture, html, flags=re.S)  # keeps data-dummy etc.
+
+# 4b · Plain <img src="/images/..."> (e.g. the logo)
+MIME = {'png': 'image/png', 'jpg': 'image/jpeg', 'jpeg': 'image/jpeg', 'webp': 'image/webp', 'avif': 'image/avif', 'svg': 'image/svg+xml'}
+def inline_img(m):
+    f = dist / m.group(2).lstrip('/')
+    if not f.exists():          # e.g. sample markup inside an HTML comment
+        return m.group(0)
+    return m.group(1) + data_uri(f, MIME[f.suffix[1:].lower()]) + m.group(3)
+html = re.sub(r'(<img\b[^>]*\ssrc=")(/images/[^"]+)(")', inline_img, html)
 
 # 5 · og:image / schema image → harmless relative paths are fine; leave as-is.
 out = root / 'preview' / 'smileadental-homepage.html'
