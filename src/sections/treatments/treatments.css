@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Section: featured treatments
+   Modes (set on [data-treatments] by treatments.js):
+     (default)    mobile/tablet carousel · no-JS desktop: 2×2 grid
+     .is-pinned   desktop + motion: pinned stage, one card visible, tablist on the left
+     .is-stacked  reduced motion: simple stacked list, no tabs
+   ========================================================================== */
+
+.treatments { background: var(--color-surface-sunken); }
+.treatments__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+.treatments__intro, .treatments__stage { min-width: 0; }
+.treatments__title { margin-top: var(--space-5); }
+
+/* ---------- Tabs (pinned mode only) ---------- */
+.treatments__tabs { display: none; }
+.treatments__tab {
+  position: relative;
+  display: flex; align-items: baseline; gap: var(--space-4);
+  padding: var(--space-4) 0 var(--space-4) var(--space-6);
+  color: var(--color-text-subtle);            /* slate-500: 4.45:1 on the band (large text) */
+  text-decoration: none;
+  transition: color var(--dur-base) var(--ease-out);
+}
+.treatments__tab-line {                       /* track + per-step progress fill */
+  position: absolute; left: 0; top: 14%; bottom: 14%; width: 2px; border-radius: 2px;
+  background: var(--slate-200); overflow: hidden;
+}
+.treatments__tab-fill { position: absolute; inset: 0; background: var(--teal-500); transform-origin: top; transform: scaleY(0); }
+.treatments__tab-n { font-size: var(--fs-small); color: var(--color-text-muted); min-width: 2ch; }
+.treatments__tab-label { font-size: clamp(1.5rem, 1rem + 0.9vw, 2rem); font-weight: var(--fw-medium); letter-spacing: -0.025em; line-height: 1.15; }
+.treatments__tab { cursor: pointer; }
+.treatments__tab:hover { color: var(--slate-700); }
+.treatments__tab[aria-selected="true"] { color: var(--color-text); }
+.treatments__tab[aria-selected="true"] .treatments__tab-line { background: var(--teal-100); }
+
+.treatments__meta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); margin-top: var(--space-6); font-size: var(--fs-small); }
+.treatments__count { color: var(--color-text-muted); }
+.treatments__count span:first-child { color: var(--color-text); }
+
+/* ---------- Card ---------- */
+.treatment-card {
+  position: relative;            /* contains the visually-hidden link text (see Phase 3 viewport fix) */
+  display: flex; flex-direction: column;
+  padding: var(--space-2);
+  border-radius: var(--radius-2xl);
+  background: var(--slate-0);
+  border: 1px solid var(--color-border);
+}
+.treatment-card__media {
+  position: relative; overflow: hidden; isolation: isolate;
+  aspect-ratio: 16 / 10;
+  border-radius: calc(var(--radius-2xl) - 6px);
+  background: var(--slate-100);
+}
+.treatment-card__img-wrap { position: absolute; inset: 0; will-change: clip-path, transform; }
+.treatment-card__img-wrap picture { display: block; width: 100%; height: 100%; }
+.treatment-card__img { width: 100%; height: 100%; object-fit: cover; }
+.treatment-card__dim { position: absolute; inset: 0; background: var(--slate-950); opacity: 0; pointer-events: none; }
+.treatment-card__scrim {            /* keeps the glass tags legible on any photo */
+  position: absolute; inset: auto 0 0; height: 45%;
+  background: linear-gradient(to top, rgb(24 33 43 / 0.38), rgb(24 33 43 / 0.12) 55%, transparent);
+  pointer-events: none;
+}
+.treatment-card__tags {
+  position: absolute; left: var(--space-4); right: var(--space-4); bottom: var(--space-4); z-index: 1;
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.treatment-card__tags li {
+  padding: 6px 12px; border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.7);
+  -webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid rgb(255 255 255 / 0.75);
+  font-size: 0.8125rem; font-weight: var(--fw-medium); color: var(--slate-900); line-height: 1.2;
+}
+.treatment-card__body { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5) var(--space-4) var(--space-4); flex: 1; }
+.treatment-card__text { max-width: 46ch; }
+.treatment-card__link { align-self: flex-start; margin-top: auto; padding-top: var(--space-2); font-size: var(--fs-small); }
+
+/* ---------- Default: carousel (mobile / tablet) ---------- */
+.treatments__list {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: var(--space-4);
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) var(--space-2);
+  scroll-padding-inline: var(--gutter);
+}
+.treatments__list::-webkit-scrollbar { display: none; }
+.treatments__list .treatment-card { scroll-snap-align: start; }
+@media (min-width: 48rem) and (max-width: 63.99rem) { .treatments__list { grid-auto-columns: 62%; } }
+
+/* ---------- Desktop ---------- */
+@media (min-width: 64rem) {
+  .treatments__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: center; }
+  .treatments__intro { grid-column: 1 / span 5; }
+  .treatments__stage { grid-column: 6 / span 7; }
+  .treatments__meta { max-width: 26rem; }
+  .treatments__count { display: none; }
+
+  /* No-JS fallback: 2 × 2 grid */
+  .treatments__list { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-columns: auto; overflow: visible; margin-inline: 0; padding: 0; }
+
+  /* Pinned stage: fits one viewport; every card shares one grid cell. */
+  .treatments.is-pinned { min-height: 100svh; display: grid; align-items: center; padding-block: calc(var(--header-h) + var(--space-6)) var(--space-10); }
+  .is-pinned .treatments__tabs { display: grid; margin-top: var(--space-10); max-width: 26rem; }
+  .is-pinned .treatments__list { grid-template-columns: minmax(0, 1fr); }
+  .is-pinned .treatment-card { grid-area: 1 / 1; visibility: hidden; }
+  .is-pinned .treatment-card.is-active, .is-pinned .treatment-card.is-leaving { visibility: visible; }
+  .is-pinned .treatment-card.is-active { z-index: 2; }
+  .is-pinned .treatment-card.is-leaving { z-index: 1; }
+  .is-pinned .treatment-card__media { max-height: calc(100svh - var(--header-h) - 20rem); min-height: 16rem; }
+  .is-pinned .treatment-card__body { padding: var(--space-6) var(--space-6) var(--space-5); }
+}
+
+/* ---------- Reduced motion: simple stacked list (any width) ---------- */
+.treatments.is-stacked .treatments__tabs, .treatments.is-stacked .treatments__count { display: none; }
+.treatments.is-stacked .treatments__list { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); grid-auto-columns: auto; overflow: visible; margin-inline: 0; padding: 0; gap: var(--space-5); }
+
+/* Pinned: the card chrome lives on the stage so the outgoing image stays visible
+   (scaled + dimmed) underneath while the incoming one wipes in. */
+@media (min-width: 64rem) {
+  .is-pinned .treatments__list { padding: var(--space-2); border-radius: var(--radius-2xl); background: var(--slate-0); border: 1px solid var(--color-border); }
+  .is-pinned .treatment-card { padding: 0; background: transparent; border: 0; }
+  .is-pinned .treatment-card__media { background: transparent; }
+  .is-pinned .treatment-card.is-active .treatment-card__media { background: transparent; }
+}

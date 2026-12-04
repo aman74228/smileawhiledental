@@ -1,0 +1,381 @@
+{
+  "_readme": "Single source of truth for clinic facts. Templates read this at build time ({{site.*}}). Anything with \"dummy\": true is sample content the client must replace (see docs/content-gaps.md); a production build fails while any remain.",
+  "_brand_comment": "Brand: \"Smileawhile Dental\" (confirmed). Name + logo live here only; header, footer, <title>, meta and schema read from these fields.",
+  "name": "Smileawhile Dental",
+  "wordmark": {
+    "lead": "Smileawhile",
+    "tail": "Dental",
+    "spaced": true
+  },
+  "tagline": "Family & cosmetic dentistry · Holland, PA",
+  "url": {
+    "value": "https://www.smileawhiledental.com",
+    "dummy": true,
+    "note": "Final domain"
+  },
+  "phone": {
+    "display": "(215) 355-4242",
+    "international": "+1 (215) 355-4242",
+    "tel": "+12153554242"
+  },
+  "email": {
+    "value": "hello@smileawhiledental.com",
+    "dummy": true,
+    "note": "Practice email address"
+  },
+  "address": {
+    "street": "1030 Holland Rd",
+    "city": "Holland",
+    "region": "PA",
+    "postalCode": "18966",
+    "country": "US",
+    "singleLine": "1030 Holland Rd, Holland, PA 18966"
+  },
+  "hours": {
+    "_comment": "DUMMY HOURS: replace with the real hours. Kept out of LocalBusiness/Dentist schema (openingHours) until confirmed.",
+    "summary": "Mon–Thu 9:00 am – 5:00 pm · Fri 9:00 am – 2:00 pm · Sat–Sun Closed",
+    "days": [
+      {
+        "label": "Mon–Thu",
+        "days": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "open": "09:00",
+        "close": "17:00",
+        "display": "9:00 am – 5:00 pm"
+      },
+      {
+        "label": "Fri",
+        "days": [
+          5
+        ],
+        "open": "09:00",
+        "close": "14:00",
+        "display": "9:00 am – 2:00 pm"
+      },
+      {
+        "label": "Sat–Sun",
+        "days": [
+          6,
+          0
+        ],
+        "closed": true,
+        "display": "Closed"
+      }
+    ],
+    "dummy": true
+  },
+  "booking": {
+    "label": "Book an appointment",
+    "shortLabel": "Book Now"
+  },
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/",
+      "section": "home"
+    },
+    {
+      "label": "Our Practice",
+      "href": "/our-practice/",
+      "section": "practice"
+    },
+    {
+      "label": "Services",
+      "href": "/services/",
+      "section": "services",
+      "mega": true
+    },
+    {
+      "label": "Testimonials",
+      "href": "/testimonials/",
+      "section": "testimonials"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/",
+      "section": "contact"
+    }
+  ],
+  "services": [
+    {
+      "slug": "emergency-dentistry",
+      "name": "Emergency Dentistry",
+      "icon": "gi-emergency",
+      "summary": "Urgent tooth pain? Call us during office hours and we'll prioritize you.",
+      "items": [
+        "Tooth pain",
+        "Tooth extraction & oral surgery",
+        "Emergency root canal treatment",
+        "Lost fillings",
+        "Dental abscess & infection",
+        "Dental trauma"
+      ]
+    },
+    {
+      "slug": "dental-implants",
+      "name": "Dental Implants",
+      "icon": "gi-implants",
+      "summary": "Single teeth, full arches and All-on-4, planned around you.",
+      "items": [
+        "Single tooth implant",
+        "Multiple tooth implants",
+        "Full arch implants",
+        "All-on-4 systems",
+        "Implant dentures",
+        "Ceramic implants"
+      ]
+    },
+    {
+      "slug": "periodontal-treatment",
+      "name": "Periodontal Treatment",
+      "icon": "gi-periodontal",
+      "summary": "Gum disease treatment, sinus lifts and laser gum shaping.",
+      "items": [
+        "Sinus lift",
+        "Crown lengthening",
+        "Scaling & root planing",
+        "Laser gum shaping"
+      ]
+    },
+    {
+      "slug": "general-dentistry",
+      "name": "General Dentistry",
+      "icon": "gi-general",
+      "summary": "Check-ups, fillings, crowns, root canals and dentures.",
+      "items": [
+        "Dental crowns & bridges",
+        "Root canals & endodontic re-treatment",
+        "Cavities & fillings",
+        "Bite correction",
+        "Grinding & clenching",
+        "Routine care",
+        "TMJ",
+        "Dentures"
+      ]
+    },
+    {
+      "slug": "cosmetic-dentistry",
+      "name": "Cosmetic Dentistry",
+      "icon": "gi-cosmetic",
+      "summary": "Veneers, whitening, reshaping and total smile restoration.",
+      "items": [
+        "Porcelain veneers",
+        "Minimal-prep veneers",
+        "Single-tooth veneer",
+        "Tooth reshaping",
+        "Tooth whitening",
+        "Total smile restoration"
+      ]
+    },
+    {
+      "slug": "orthodontics",
+      "name": "Orthodontics",
+      "icon": "gi-orthodontics",
+      "summary": "Clear aligners to straighten your smile, discreetly.",
+      "items": [
+        "Clear aligners"
+      ]
+    }
+  ],
+  "trust": [
+    {
+      "name": "Invisalign",
+      "dummy": true,
+      "note": "Text stand-in: official Invisalign logo file + permission needed"
+    },
+    {
+      "name": "CEREC",
+      "dummy": true,
+      "note": "Text stand-in: official CEREC logo file + permission needed"
+    },
+    {
+      "name": "ADA",
+      "dummy": true,
+      "note": "Text stand-in: official ADA logo file + permission needed"
+    },
+    {
+      "name": "CareCredit",
+      "dummy": true,
+      "note": "Text stand-in: official CareCredit logo file + permission needed"
+    }
+  ],
+  "doctor": {
+    "displayName": "Dr. Patel",
+    "credentials": "DMD",
+    "fullTitle": "Dr. Patel, DMD",
+    "dummy": true,
+    "note": "Credential (DMD) and full name to confirm; street sign suggests \"Dr. Akshit Patel, D.M.D.\""
+  },
+  "hero": {
+    "eyebrow": "Family & cosmetic dentistry · Holland, PA",
+    "title": "Calm, expert dental care in Holland, PA.",
+    "subline": "Personal, unhurried care for the whole family, from routine check-ups to implants and Invisalign.",
+    "image": {
+      "name": "dr-patel-operatory",
+      "ratio": "4x5"
+    }
+  },
+  "social": [
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/",
+      "icon": "facebook",
+      "dummy": true
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/",
+      "icon": "instagram",
+      "dummy": true
+    },
+    {
+      "name": "Google",
+      "url": "https://www.google.com/maps/search/?api=1&query=1030+Holland+Rd+Holland+PA+18966",
+      "icon": "google",
+      "dummy": true
+    }
+  ],
+  "featured": [
+    {
+      "slug": "general-dentistry",
+      "title": "Preventive Care",
+      "text": "Thorough check-ups, gentle cleans and early detection that keep small problems from becoming big ones.",
+      "tags": [
+        "Check-ups",
+        "Cleanings",
+        "Digital X-rays"
+      ],
+      "image": "treat-preventive"
+    },
+    {
+      "slug": "orthodontics",
+      "title": "Invisalign Clear Aligners",
+      "text": "Straighten your smile with nearly invisible, removable aligners planned around your lifestyle.",
+      "tags": [
+        "Clear aligners",
+        "Removable",
+        "Planned digitally"
+      ],
+      "image": "treat-invisalign"
+    },
+    {
+      "slug": "dental-implants",
+      "title": "Dental Implants",
+      "text": "Permanent replacements that look, feel and function like natural teeth.",
+      "tags": [
+        "Single tooth",
+        "Full arch",
+        "All-on-4"
+      ],
+      "image": "treat-implants"
+    },
+    {
+      "slug": "emergency-dentistry",
+      "title": "Emergency Dentistry",
+      "text": "Urgent tooth pain? Call us during office hours and we'll prioritize you.",
+      "tags": [
+        "Tooth pain",
+        "Lost fillings",
+        "Dental trauma"
+      ],
+      "image": "treat-emergency"
+    }
+  ],
+  "stickyBar": {
+    "call": "Call",
+    "book": "Book"
+  },
+  "technology": [
+    {
+      "icon": "gi-cbct",
+      "title": "3D CBCT scanning",
+      "text": "Detailed 3D images of teeth, bone and nerves for safer implant planning and precise diagnosis.",
+      "dummy": true,
+      "extra": false
+    },
+    {
+      "icon": "gi-xray",
+      "title": "Digital radiography",
+      "text": "Instant, high-resolution X-rays with much lower radiation than traditional film.",
+      "dummy": true,
+      "extra": false
+    },
+    {
+      "icon": "gi-scanner",
+      "title": "3D intraoral scanner",
+      "text": "Fast, comfortable digital impressions, with no messy trays or gagging.",
+      "dummy": true,
+      "extra": false
+    },
+    {
+      "icon": "gi-camera",
+      "title": "Intraoral camera",
+      "text": "See exactly what we see, on screen, so every treatment decision is clear.",
+      "dummy": true,
+      "extra": false
+    },
+    {
+      "icon": "gi-cerec",
+      "title": "CEREC same-day crowns",
+      "text": "Crowns designed, milled and fitted in a single visit, with no temporaries.",
+      "dummy": true,
+      "extra": true
+    },
+    {
+      "icon": "gi-laser",
+      "title": "Soft-tissue dental laser",
+      "text": "Gentler gum treatments with less bleeding, fewer stitches and faster healing.",
+      "dummy": true,
+      "extra": true
+    },
+    {
+      "icon": "gi-smile-design",
+      "title": "Digital smile design",
+      "text": "Preview your new smile before treatment begins, and shape it together with us.",
+      "dummy": true,
+      "extra": true
+    },
+    {
+      "icon": "gi-anesthesia",
+      "title": "Computer-guided anesthesia",
+      "text": "Precise, steady numbing for a far more comfortable injection.",
+      "dummy": true,
+      "extra": true
+    }
+  ],
+  "reviewsLink": {
+    "url": "https://www.google.com/maps/search/?api=1&query=1030+Holland+Rd+Holland+PA+18966",
+    "label": "Read our Google reviews",
+    "dummy": true,
+    "note": "Google Business Profile reviews URL"
+  },
+  "map": {
+    "query": "1030 Holland Rd, Holland, PA 18966",
+    "embed": "https://www.google.com/maps?q=1030+Holland+Rd,+Holland,+PA+18966&output=embed",
+    "directions": "https://www.google.com/maps/dir/?api=1&destination=1030+Holland+Rd,+Holland,+PA+18966"
+  },
+  "form": {
+    "endpoint": "",
+    "_comment": "Set to the form handler URL (e.g. Gravity Forms REST endpoint or a serverless function). Empty = demo mode: the form validates and shows the success state without sending.",
+    "reasons": [
+      "Check-up & cleaning",
+      "Emergency Dentistry",
+      "Dental Implants",
+      "Periodontal Treatment",
+      "General Dentistry",
+      "Cosmetic Dentistry",
+      "Orthodontics",
+      "Other"
+    ]
+  },
+  "logo": {
+    "src": "/images/brand/smileawhile-logo.png",
+    "width": 321,
+    "height": 110,
+    "note": "Raster logo (321×110). An SVG would be sharper on high-density screens."
+  }
+}
