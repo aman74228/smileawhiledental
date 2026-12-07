@@ -7,3 +7,6 @@ __pycache__/
 .env.*
 # original 5 MB font; ship only the Latin WOFF2 subset
 assets/fonts/*.ttf
+
+# Generated WordPress theme (npm run wp-theme)
+wordpress/

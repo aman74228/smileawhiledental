@@ -1,5 +1,19 @@
 # Migrating Smileawhile Dental to WordPress
 
+> **Status (Dec 2026): stage 1 is live on the client's WordPress (Cloudways staging URL).**
+> The site runs as the generated theme **"Smileawhile Dental"**, built from this repo with
+> `npm run wp-theme` (→ `wordpress/smileawhile.zip`). It is pixel-identical to the Netlify preview:
+> all 14 pages are real WordPress pages at the same URLs, the appointment form emails the site's admin
+> address through a theme REST endpoint, and the site is set to "discourage search engines".
+>
+> **To change anything in stage 1:** edit the repo (`src/`, `src/data/*.json`), run `npm run wp-theme`,
+> then upload the zip in Appearance → Themes → Add New → Upload (choose "Replace current with uploaded")
+> and purge the Breeze cache. Don't edit theme files on the server; they're overwritten on the next upload.
+>
+> **Stage 2 (the rest of this guide)** makes the content editable in wp-admin (ACF fields and CPTs) by
+> converting the templates section by section. Until then, content edits go through the repo.
+
+
 A step-by-step guide for the developer moving this site from the Netlify preview to the client's
 WordPress install (Cloudways). The site was built to be ported: every section is a self-contained
 HTML partial with a `WP:` note saying what it becomes. **Rebuild it as a custom classic theme**; don't

@@ -62,6 +62,8 @@ Missing photos render as branded **photo slots**. To fill one, add the image to 
 ## WordPress mapping
 Full step-by-step guide: **[docs/wordpress-migration.md](docs/wordpress-migration.md)**.
 
+`npm run wp-theme` builds the ready-to-upload WordPress theme from this repo (`wordpress/smileawhile.zip`, pixel-identical to the static build).
+
 | Here | WordPress |
 |---|---|
 | `src/sections/*/*.html`, `src/partials/*` | `template-parts/*.php` |
