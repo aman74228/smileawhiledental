@@ -181,6 +181,7 @@ function sw_data() {
 			'services' => sw_data_file( 'services' ),
 			'reviews'  => apply_filters( 'sw_reviews', sw_data_file( 'reviews' ) ),
 			'team'     => apply_filters( 'sw_team', sw_data_file( 'team' ) ),
+			'content'  => sw_data_file( 'content' ),
 		];
 	}
 	return $data;

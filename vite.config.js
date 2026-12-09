@@ -28,7 +28,7 @@ export default defineConfig({
       root,
       data: {
         site: 'src/data/site.json', images: 'src/data/images.json', pages: 'src/data/pages.json',
-        services: 'src/data/services.json', reviews: 'src/data/reviews.json', team: 'src/data/team.json',
+        services: 'src/data/services.json', reviews: 'src/data/reviews.json', team: 'src/data/team.json', content: 'src/data/content.json',
       },
     }),
   ],

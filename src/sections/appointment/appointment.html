@@ -15,9 +15,9 @@
 <section class="section appointment" id="appointment" aria-labelledby="appointment-title" data-hide-sticky>
   <div class="container appointment__grid">
     <div class="appointment__intro">
-      <p class="eyebrow" data-reveal>Book an appointment</p>
-      <h2 class="t-h2 appointment__title" id="appointment-title" data-reveal>Request your visit</h2>
-      <p class="t-body-lg appointment__lede" data-reveal>Fill in the form and we'll call you to confirm a time. Prefer to talk? Call us during office hours.</p>
+      <p class="eyebrow" data-reveal>{{content.appointment.eyebrow}}</p>
+      <h2 class="t-h2 appointment__title" id="appointment-title" data-reveal>{{content.appointment.title}}</h2>
+      <p class="t-body-lg appointment__lede" data-reveal>{{content.appointment.lede}}</p>
 
       <div class="appointment__cards" data-reveal>
         <a class="appt-card" href="tel:{{site.phone.tel}}">
@@ -26,7 +26,7 @@
         </a>
         <div class="appt-card appt-card--quiet">
           <span class="appt-card__icon" aria-hidden="true"><svg><use href="#ui-clock"/></svg></span>
-          <span><span class="appt-card__label">Urgent tooth pain?</span><span class="appt-card__text">Call during office hours and we'll prioritize you.</span></span>
+          <span><span class="appt-card__label">{{content.appointment.urgentLabel}}</span><span class="appt-card__text">{{content.appointment.urgentText}}</span></span>
         </div>
       </div>
     </div>
@@ -103,7 +103,7 @@
             <span class="btn__label" data-submit-label>Request appointment</span>
             <span class="btn__arrow" aria-hidden="true"><svg class="appt-form__spinner" viewBox="0 0 16 16" data-spinner><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="26 12" stroke-linecap="round"/></svg><svg class="appt-form__arrow"><use href="#ui-arrow"/></svg></span>
           </button>
-          <p class="appt-form__note" id="appt-form-note">We'll call to confirm within 1 business hour.</p>
+          <p class="appt-form__note" id="appt-form-note">{{content.appointment.confirmNote}}</p>
         </div>
 
         <div class="appt-form__error" role="alert" data-form-error hidden>

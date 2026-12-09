@@ -5,8 +5,8 @@
 <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
   <div class="container">
     <div class="reviews__head">
-      <p class="eyebrow" data-reveal>Patient reviews</p>
-      <h2 class="t-h2 reviews__title" id="reviews-title" data-reveal>What our patients say</h2>
+      <p class="eyebrow" data-reveal>{{content.reviews.eyebrow}}</p>
+      <h2 class="t-h2 reviews__title" id="reviews-title" data-reveal>{{content.reviews.title}}</h2>
     </div>
 
     {{#each reviews.items as r}}{{#if r.featured}}
@@ -28,7 +28,7 @@
     </div>
 
     <div class="reviews__ctas" data-reveal>
-      <a class="btn btn--secondary" href="/testimonials/">Read all reviews <span class="btn__arrow" aria-hidden="true" style="background:var(--teal-50);color:var(--teal-700)"><svg><use href="#ui-arrow"/></svg></span></a>
+      <a class="btn btn--secondary" href="/testimonials/">{{content.reviews.allLink}} <span class="btn__arrow" aria-hidden="true" style="background:var(--teal-50);color:var(--teal-700)"><svg><use href="#ui-arrow"/></svg></span></a>
       <a class="link" href="{{site.reviewsLink.url}}" target="_blank" rel="noopener" data-dummy="true" data-note="Google Business Profile reviews URL">{{site.reviewsLink.label}}<span aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
     </div>
   </div>

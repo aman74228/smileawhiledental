@@ -1,0 +1,210 @@
+{
+  "_readme": "Editable copy for page sections. Static build: defaults. WordPress: each section is a block whose fields start from these values (wp/blocks.json lists the fields).",
+  "hero": {
+    "eyebrow": "Family & cosmetic dentistry · Holland, PA",
+    "title": "Calm, expert dental care in Holland, PA.",
+    "subline": "Personal, unhurried care for the whole family, from routine check-ups to implants and Invisalign.",
+    "trustLabel": "Certified & trusted partners",
+    "image": "dr-patel-operatory"
+  },
+  "about": {
+    "eyebrow": "About the practice",
+    "caption": "Linda, Office Manager",
+    "statementKey": "personalized, modern dentistry",
+    "statementEnd": "in a calm, home-based practice.",
+    "fact1Value": "Serving Holland for 40 years",
+    "fact1Label": "A long-standing local practice, now with modern dentistry",
+    "fact2Value": "Kids & adults",
+    "fact2Label": "Family dentistry for every age, under one roof",
+    "fact3Label": "A converted family home, easy to find",
+    "image": "team-member-reception-a",
+    "imageAlt": "Linda, Office Manager, at the reception desk",
+    "statementStart": "At Smileawhile Dental, we prioritize your comfort with",
+    "lede": "Our approach combines the latest techniques with a personal touch for every patient, from a child's first check-up to implants and Invisalign."
+  },
+  "office": {
+    "eyebrow": "Our office",
+    "title": "Easy to find, easy to park",
+    "parking": "Free parking right outside",
+    "strip1Caption": "Modern treatment rooms",
+    "strip2Caption": "Low-radiation digital X-rays",
+    "tourLink": "Take the full office tour",
+    "intro": "Park right outside, walk a few steps to the front door and check in. No long queues, and no circling for a space.",
+    "image": "exterior-front",
+    "strip1Image": "interior-treatment",
+    "strip2Image": "interior-xray"
+  },
+  "treatments": {
+    "eyebrow": "What we do",
+    "title": "Featured treatments",
+    "allLink": "View all services",
+    "itemLink": "Explore treatment",
+    "items": [
+      {
+        "slug": "general-dentistry",
+        "title": "Preventive Care",
+        "text": "Thorough check-ups, gentle cleans and early detection that keep small problems from becoming big ones.",
+        "tags": [
+          "Check-ups",
+          "Cleanings",
+          "Digital X-rays"
+        ],
+        "image": "treat-preventive"
+      },
+      {
+        "slug": "orthodontics",
+        "title": "Invisalign Clear Aligners",
+        "text": "Straighten your smile with nearly invisible, removable aligners planned around your lifestyle.",
+        "tags": [
+          "Clear aligners",
+          "Removable",
+          "Planned digitally"
+        ],
+        "image": "treat-invisalign"
+      },
+      {
+        "slug": "dental-implants",
+        "title": "Dental Implants",
+        "text": "Permanent replacements that look, feel and function like natural teeth.",
+        "tags": [
+          "Single tooth",
+          "Full arch",
+          "All-on-4"
+        ],
+        "image": "treat-implants"
+      },
+      {
+        "slug": "emergency-dentistry",
+        "title": "Emergency Dentistry",
+        "text": "Urgent tooth pain? Call us during office hours and we'll prioritize you.",
+        "tags": [
+          "Tooth pain",
+          "Lost fillings",
+          "Dental trauma"
+        ],
+        "image": "treat-emergency"
+      }
+    ]
+  },
+  "reviews": {
+    "eyebrow": "Patient reviews",
+    "title": "What our patients say",
+    "allLink": "Read all reviews"
+  },
+  "technology": {
+    "eyebrow": "Advanced technology",
+    "title": "Advanced technology for precise, comfortable care",
+    "lede": "We invest in modern, low-radiation equipment so every diagnosis is clearer, every treatment is gentler, and you spend less time in the chair.",
+    "items": [
+      {
+        "icon": "gi-cbct",
+        "title": "3D CBCT scanning",
+        "text": "Detailed 3D images of teeth, bone and nerves for safer implant planning and precise diagnosis.",
+        "dummy": true,
+        "extra": false
+      },
+      {
+        "icon": "gi-xray",
+        "title": "Digital radiography",
+        "text": "Instant, high-resolution X-rays with much lower radiation than traditional film.",
+        "dummy": true,
+        "extra": false
+      },
+      {
+        "icon": "gi-scanner",
+        "title": "3D intraoral scanner",
+        "text": "Fast, comfortable digital impressions, with no messy trays or gagging.",
+        "dummy": true,
+        "extra": false
+      },
+      {
+        "icon": "gi-camera",
+        "title": "Intraoral camera",
+        "text": "See exactly what we see, on screen, so every treatment decision is clear.",
+        "dummy": true,
+        "extra": false
+      },
+      {
+        "icon": "gi-cerec",
+        "title": "CEREC same-day crowns",
+        "text": "Crowns designed, milled and fitted in a single visit, with no temporaries.",
+        "dummy": true,
+        "extra": true
+      },
+      {
+        "icon": "gi-laser",
+        "title": "Soft-tissue dental laser",
+        "text": "Gentler gum treatments with less bleeding, fewer stitches and faster healing.",
+        "dummy": true,
+        "extra": true
+      },
+      {
+        "icon": "gi-smile-design",
+        "title": "Digital smile design",
+        "text": "Preview your new smile before treatment begins, and shape it together with us.",
+        "dummy": true,
+        "extra": true
+      },
+      {
+        "icon": "gi-anesthesia",
+        "title": "Computer-guided anesthesia",
+        "text": "Precise, steady numbing for a far more comfortable injection.",
+        "dummy": true,
+        "extra": true
+      }
+    ]
+  },
+  "doctor": {
+    "eyebrow": "Meet the doctor",
+    "roleSuffix": " · Family & cosmetic dentist",
+    "storyLink": "Read Dr. Patel's story",
+    "image": "dr-patel-reception",
+    "imageAlt": "Dr. Patel at the practice's reception desk"
+  },
+  "tour": {
+    "eyebrow": "Office tour",
+    "title": "See where you'll be looked after",
+    "intro": "Nervous about a first visit? Here's exactly what to expect, from the moment you arrive.",
+    "cta": "Book your first visit",
+    "steps": [
+      {
+        "image": "team-member-reception-b",
+        "title": "Arrive and settle in",
+        "text": "Check in at reception and relax in our bright, quiet waiting room. No long queues.",
+        "alt": "Checking in at the reception desk",
+        "slot": ""
+      },
+      {
+        "image": "tour-explain",
+        "title": "A relaxed chat first",
+        "text": "Tell us what's worrying you. We listen before we look, with no pressure and no judgment.",
+        "slot": "gi-camera|Explaining options with a model",
+        "alt": ""
+      },
+      {
+        "image": "tour-checkup",
+        "title": "Check-up and a clear plan",
+        "text": "A gentle exam and digital X-rays, then a written plan with costs explained upfront.",
+        "slot": "gi-xray|Gentle check-up",
+        "alt": ""
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Visit us",
+    "title": "Come and see us",
+    "note": "Urgent tooth pain? Call during office hours and we'll prioritize you. We don't offer after-hours emergency care."
+  },
+  "appointment": {
+    "eyebrow": "Book an appointment",
+    "title": "Request your visit",
+    "lede": "Fill in the form and we'll call you to confirm a time. Prefer to talk? Call us during office hours.",
+    "urgentLabel": "Urgent tooth pain?",
+    "urgentText": "Call during office hours and we'll prioritize you.",
+    "confirmNote": "We'll call to confirm within 1 business hour."
+  },
+  "cta": {
+    "title": "Ready for a smile you love to show?",
+    "text": "Book a relaxed first visit. We'll listen first, then explain everything clearly."
+  }
+}

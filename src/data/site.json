@@ -210,15 +210,6 @@
     "dummy": true,
     "note": "Credential (DMD) and full name to confirm; street sign suggests \"Dr. Akshit Patel, D.M.D.\""
   },
-  "hero": {
-    "eyebrow": "Family & cosmetic dentistry · Holland, PA",
-    "title": "Calm, expert dental care in Holland, PA.",
-    "subline": "Personal, unhurried care for the whole family, from routine check-ups to implants and Invisalign.",
-    "image": {
-      "name": "dr-patel-operatory",
-      "ratio": "4x5"
-    }
-  },
   "social": [
     {
       "name": "Facebook",
@@ -237,52 +228,6 @@
       "url": "https://www.google.com/maps/search/?api=1&query=1030+Holland+Rd+Holland+PA+18966",
       "icon": "google",
       "dummy": true
-    }
-  ],
-  "featured": [
-    {
-      "slug": "general-dentistry",
-      "title": "Preventive Care",
-      "text": "Thorough check-ups, gentle cleans and early detection that keep small problems from becoming big ones.",
-      "tags": [
-        "Check-ups",
-        "Cleanings",
-        "Digital X-rays"
-      ],
-      "image": "treat-preventive"
-    },
-    {
-      "slug": "orthodontics",
-      "title": "Invisalign Clear Aligners",
-      "text": "Straighten your smile with nearly invisible, removable aligners planned around your lifestyle.",
-      "tags": [
-        "Clear aligners",
-        "Removable",
-        "Planned digitally"
-      ],
-      "image": "treat-invisalign"
-    },
-    {
-      "slug": "dental-implants",
-      "title": "Dental Implants",
-      "text": "Permanent replacements that look, feel and function like natural teeth.",
-      "tags": [
-        "Single tooth",
-        "Full arch",
-        "All-on-4"
-      ],
-      "image": "treat-implants"
-    },
-    {
-      "slug": "emergency-dentistry",
-      "title": "Emergency Dentistry",
-      "text": "Urgent tooth pain? Call us during office hours and we'll prioritize you.",
-      "tags": [
-        "Tooth pain",
-        "Lost fillings",
-        "Dental trauma"
-      ],
-      "image": "treat-emergency"
     }
   ],
   "stickyBar": {

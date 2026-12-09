@@ -6,11 +6,11 @@
 
   <div class="container hero__inner">
     <div class="hero__content">
-      <p class="eyebrow hero__eyebrow" data-reveal>{{site.hero.eyebrow}}</p>
+      <p class="eyebrow hero__eyebrow" data-reveal>{{content.hero.eyebrow}}</p>
 
-      <h1 class="t-display hero__title" id="hero-title" data-hero-title>{{site.hero.title}}</h1>
+      <h1 class="t-display hero__title" id="hero-title" data-hero-title>{{content.hero.title}}</h1>
 
-      <p class="t-body-lg hero__subline" data-reveal>{{site.hero.subline}}</p>
+      <p class="t-body-lg hero__subline" data-reveal>{{content.hero.subline}}</p>
 
       <div class="hero__ctas" data-reveal>
         <a class="btn btn--primary hero__cta" href="{{bookHref}}" data-magnetic>
@@ -24,7 +24,7 @@
       </div>
 
       <div class="hero__trust" data-reveal>
-        <p class="hero__trust-label">Certified &amp; trusted partners</p>
+        <p class="hero__trust-label">{{content.hero.trustLabel}}</p>
         <!-- PLACEHOLDER LOGOS (text stand-ins). To swap in an official file, replace the
              <span class="logo-slot__text"> with:
                <img class="logo-slot__img" src="/images/logos/invisalign.svg" alt="Invisalign" height="24">
@@ -41,7 +41,7 @@
 
     <figure class="hero__media" data-hero-media>
       <div class="hero__frame" data-hero-frame>
-        <!-- @picture dr-patel-operatory 4x5 eager class="hero__img" sizes="(min-width: 1440px) 560px, (min-width: 1024px) 40vw, 100vw" art="3x2|(min-width: 768px) and (max-width: 1023.98px)|90vw" -->
+        <!-- @picture {{content.hero.image}} 4x5 eager class="hero__img" sizes="(min-width: 1440px) 560px, (min-width: 1024px) 40vw, 100vw" art="3x2|(min-width: 768px) and (max-width: 1023.98px)|90vw" -->
       </div>
       <figcaption class="hero__chip" data-reveal>
         <span class="hero__chip-dot" aria-hidden="true"></span>

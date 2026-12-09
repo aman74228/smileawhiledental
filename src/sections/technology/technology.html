@@ -11,9 +11,9 @@
   <div class="container tech__grid">
     <div class="tech__intro">
       <div class="tech__intro-inner">
-        <p class="eyebrow tech__eyebrow" data-reveal>Advanced technology</p>
-        <h2 class="t-h2 tech__title" id="tech-title" data-reveal>Advanced technology for precise, comfortable care</h2>
-        <p class="t-body-lg tech__lede" data-reveal>We invest in modern, low-radiation equipment so every diagnosis is clearer, every treatment is gentler, and you spend less time in the chair.</p>
+        <p class="eyebrow tech__eyebrow" data-reveal>{{content.technology.eyebrow}}</p>
+        <h2 class="t-h2 tech__title" id="tech-title" data-reveal>{{content.technology.title}}</h2>
+        <p class="t-body-lg tech__lede" data-reveal>{{content.technology.lede}}</p>
         <div class="tech__progress" aria-hidden="true" data-reveal>
           <span class="tech__count t-num"><span data-tech-current>01</span> / <span data-tech-total>08</span></span>
           <span class="tech__bar"><span class="tech__bar-fill" data-tech-bar></span></span>
@@ -24,7 +24,7 @@
     <div class="tech__list-wrap">
     <ol class="tech__list" id="tech-list" role="list" data-dummy="true" data-note="Confirm each technology is in the practice">
       <li class="tech__glow" aria-hidden="true" data-tech-glow></li>
-      {{#each site.technology as t}}
+      {{#each content.technology.items as t}}
       <li class="tech-item{{#if t.extra}} tech-item--extra{{/if}}" data-tech-item>
         <span class="glass-tile tech-item__tile" aria-hidden="true"><svg><use href="#{{t.icon}}"/></svg></span>
         <div class="tech-item__text">
