@@ -12,7 +12,7 @@
     "standalone": "npm run build:preview && python3 scripts/build-standalone.py",
     "content-report": "npm run build:preview && python3 scripts/content-report.py",
     "artifact": "npm run build:preview && python3 scripts/build-artifact.py",
-    "wp-theme": "npm run build:preview && python3 scripts/build-wp-theme.py"
+    "wp-theme": "npm run build:preview && node scripts/wp/build-theme.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",
