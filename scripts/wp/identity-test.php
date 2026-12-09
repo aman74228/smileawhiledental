@@ -24,14 +24,19 @@ function get_option( $k, $d = false ) { return $GLOBALS['sw_opts'][ $k ] ?? $d; 
 function wp_json_encode( $v, $f = 0 ) { return json_encode( $v, $f ); }
 function wp_date( $f ) { return date( $f ); }
 function wp_head() {} function wp_footer() {} function wp_body_open() {} function body_class() {}
-function get_post_meta() { return ''; }
+if ( ! in_array( '--saved', $argv, true ) ) {
+	function get_post_meta() { return ''; }
+}
 require $theme . '/inc/runtime.php';
 if ( in_array( '--saved', $argv, true ) ) {
+	require __DIR__ . '/wp-stubs.php';
 	require $theme . '/inc/settings.php';
+	require $theme . '/inc/content-types.php';
+	foreach ( $GLOBALS['sw_hooks']['admin_init'][10] as $cb ) { $cb(); }   // seed Reviews + Team
 	$saved = sw_practice_values();
 	unset( $saved['formTo'] );
 	$GLOBALS['sw_opts'][ SW_PRACTICE_OPTION ] = $saved;
-	echo "mode: Practice details saved unchanged\n";
+	echo "mode: Practice details saved unchanged; Reviews + Team seeded into (stub) WordPress\n";
 }
 
 $routes = require $theme . '/templates/routes.php';
