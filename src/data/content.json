@@ -156,7 +156,7 @@
   },
   "doctor": {
     "eyebrow": "Meet the doctor",
-    "roleSuffix": " · Family & cosmetic dentist",
+    "roleSuffix": "Family & cosmetic dentist",
     "storyLink": "Read Dr. Patel's story",
     "image": "dr-patel-reception",
     "imageAlt": "Dr. Patel at the practice's reception desk"

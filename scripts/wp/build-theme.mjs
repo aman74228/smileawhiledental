@@ -86,6 +86,9 @@ for (const b of blocksCfg.blocks) {
   fs.writeFileSync(path.join(tplDir, 'sections', `${b.name}.php`), php);
 }
 fs.copyFileSync(path.join(root, 'wp/blocks.json'), path.join(theme, 'data/blocks.json'));
+// Icon sprites for the editor preview (pages print them once in page-start)
+fs.writeFileSync(path.join(tplDir, 'sections', '_sprites.php'), "<?php defined( 'ABSPATH' ) || exit; ?>\n"
+  + ['src/icons/glass-icons.svg', 'src/icons/ui-icons.svg'].map((f) => fs.readFileSync(path.join(root, f), 'utf8')).join('\n'));
 
 fs.writeFileSync(path.join(tplDir, 'routes.php'), `<?php\n// GENERATED: page slug → compiled template\nreturn ${phpArray(routes)};\n`);
 

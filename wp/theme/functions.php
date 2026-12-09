@@ -24,8 +24,14 @@ add_action( 'after_setup_theme', function () {
 // Templates print their own <title> and meta.
 remove_action( 'wp_head', '_wp_render_title_tag', 1 );
 
-/** Rendered block content of a post (the_content without wpautop on block markup). */
+/**
+ * Rendered content of a page. Blocks are rendered directly (not through the_content), so the
+ * section markup is not altered by texturize / auto-paragraphs / image attribute filters.
+ */
 function sw_block_content( $post ) {
+	if ( has_blocks( $post->post_content ) ) {
+		return do_shortcode( do_blocks( $post->post_content ) );
+	}
 	return apply_filters( 'the_content', $post->post_content ); // phpcs:ignore
 }
 

@@ -1,4 +1,541 @@
 {
-  "_readme": "Homepage sections that are Gutenberg blocks. See docs/wordpress-migration.md.",
-  "blocks": []
+  "_readme": "Homepage sections as Gutenberg blocks (smileawhile/<name>). Fields edit src/data/content.json[<name>]; the design comes from <partial>. See docs/wordpress-migration.md.",
+  "blocks": [
+    {
+      "name": "hero",
+      "title": "Hero",
+      "icon": "cover-image",
+      "partial": "src/sections/hero/hero.html",
+      "description": "Top of the homepage. Booking and call buttons use Practice details.",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Small heading",
+          "type": "text",
+          "max": 60
+        },
+        {
+          "key": "title",
+          "label": "Main heading",
+          "type": "textarea",
+          "max": 60,
+          "help": "Keep it short: it is the largest text on the site."
+        },
+        {
+          "key": "subline",
+          "label": "Intro line",
+          "type": "textarea",
+          "max": 140
+        },
+        {
+          "key": "trustLabel",
+          "label": "Partner logos label",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "image",
+          "label": "Photo",
+          "type": "image",
+          "ratio": "4:5 portrait"
+        }
+      ]
+    },
+    {
+      "name": "about",
+      "title": "About the practice",
+      "icon": "info-outline",
+      "partial": "src/sections/about/about.html",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Small heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "image",
+          "label": "Photo",
+          "type": "image",
+          "ratio": "4:5 portrait",
+          "alt": "imageAlt"
+        },
+        {
+          "key": "caption",
+          "label": "Photo caption",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "statementStart",
+          "label": "Statement: start",
+          "type": "text",
+          "max": 80
+        },
+        {
+          "key": "statementKey",
+          "label": "Statement: highlighted words",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "statementEnd",
+          "label": "Statement: end",
+          "type": "text",
+          "max": 60
+        },
+        {
+          "key": "lede",
+          "label": "Paragraph",
+          "type": "textarea",
+          "max": 220
+        },
+        {
+          "key": "fact1Value",
+          "label": "Fact 1",
+          "type": "text",
+          "max": 32
+        },
+        {
+          "key": "fact1Label",
+          "label": "Fact 1 detail",
+          "type": "text",
+          "max": 70
+        },
+        {
+          "key": "fact2Value",
+          "label": "Fact 2",
+          "type": "text",
+          "max": 32
+        },
+        {
+          "key": "fact2Label",
+          "label": "Fact 2 detail",
+          "type": "text",
+          "max": 70
+        },
+        {
+          "key": "fact3Label",
+          "label": "Fact 3 detail (the street address is shown above it)",
+          "type": "text",
+          "max": 70
+        }
+      ]
+    },
+    {
+      "name": "office",
+      "title": "Our office",
+      "icon": "location",
+      "partial": "src/sections/office/office.html",
+      "description": "The address, directions and hours links come from Practice details.",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Small heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "text",
+          "max": 48
+        },
+        {
+          "key": "intro",
+          "label": "Intro",
+          "type": "textarea",
+          "max": 180
+        },
+        {
+          "key": "image",
+          "label": "Main photo",
+          "type": "image",
+          "ratio": "4:3 landscape"
+        },
+        {
+          "key": "parking",
+          "label": "Parking line",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "strip1Image",
+          "label": "Small photo 1",
+          "type": "image",
+          "ratio": "3:2 landscape"
+        },
+        {
+          "key": "strip1Caption",
+          "label": "Small photo 1 caption",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "strip2Image",
+          "label": "Small photo 2",
+          "type": "image",
+          "ratio": "3:2 landscape"
+        },
+        {
+          "key": "strip2Caption",
+          "label": "Small photo 2 caption",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "tourLink",
+          "label": "Tour link text",
+          "type": "text",
+          "max": 36
+        }
+      ]
+    },
+    {
+      "name": "treatments",
+      "title": "Featured treatments",
+      "icon": "heart",
+      "partial": "src/sections/treatments/treatments.html",
+      "description": "On desktop this section pins and steps through the treatments while scrolling. In the editor it is shown as a plain list.",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Small heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "allLink",
+          "label": "\"All services\" link text",
+          "type": "text",
+          "max": 30
+        },
+        {
+          "key": "itemLink",
+          "label": "Card link text",
+          "type": "text",
+          "max": 30
+        },
+        {
+          "key": "items",
+          "label": "Treatments",
+          "type": "items",
+          "min": 4,
+          "max": 4,
+          "itemLabel": "title",
+          "help": "Exactly four: the scroll animation is built for four.",
+          "fields": [
+            {
+              "key": "slug",
+              "label": "Links to service page",
+              "type": "select",
+              "options": "services"
+            },
+            {
+              "key": "title",
+              "label": "Title",
+              "type": "text",
+              "max": 28
+            },
+            {
+              "key": "text",
+              "label": "Text",
+              "type": "textarea",
+              "max": 150
+            },
+            {
+              "key": "tags",
+              "label": "Tags (comma separated, up to 3)",
+              "type": "tags",
+              "max": 3,
+              "each": 18
+            },
+            {
+              "key": "image",
+              "label": "Photo",
+              "type": "image",
+              "ratio": "16:10 landscape"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reviews",
+      "title": "Patient reviews",
+      "icon": "star-filled",
+      "partial": "src/sections/reviews/reviews.html",
+      "description": "Reviews come from the Reviews list in the admin menu (tick \"Large quote\" / \"homepage cards\" there).",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Small heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "text",
+          "max": 48
+        },
+        {
+          "key": "allLink",
+          "label": "\"All reviews\" button text",
+          "type": "text",
+          "max": 30
+        }
+      ]
+    },
+    {
+      "name": "technology",
+      "title": "Technology",
+      "icon": "desktop",
+      "partial": "src/sections/technology/technology.html",
+      "description": "On desktop the intro stays pinned while the list scrolls. Phones show the first 4 items with a \"Show all\" button.",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Small heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "textarea",
+          "max": 70
+        },
+        {
+          "key": "lede",
+          "label": "Intro",
+          "type": "textarea",
+          "max": 200
+        },
+        {
+          "key": "items",
+          "label": "Technology",
+          "type": "items",
+          "min": 4,
+          "max": 8,
+          "itemLabel": "title",
+          "help": "Between 4 and 8 items.",
+          "fields": [
+            {
+              "key": "icon",
+              "label": "Icon",
+              "type": "select",
+              "options": "techIcons"
+            },
+            {
+              "key": "title",
+              "label": "Title",
+              "type": "text",
+              "max": 32
+            },
+            {
+              "key": "text",
+              "label": "Text",
+              "type": "textarea",
+              "max": 140
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "doctor",
+      "title": "Meet the doctor",
+      "icon": "admin-users",
+      "partial": "src/sections/doctor/doctor.html",
+      "description": "Name, introduction and credentials are edited under Team → Doctor profile and Practice details.",
+      "fields": [
+        {
+          "key": "image",
+          "label": "Portrait",
+          "type": "image",
+          "ratio": "portrait",
+          "alt": "imageAlt"
+        },
+        {
+          "key": "eyebrow",
+          "label": "Small heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "roleSuffix",
+          "label": "Role (shown after the credentials)",
+          "type": "text",
+          "max": 48
+        },
+        {
+          "key": "storyLink",
+          "label": "Story link text",
+          "type": "text",
+          "max": 40
+        }
+      ]
+    },
+    {
+      "name": "tour",
+      "title": "Office tour",
+      "icon": "images-alt2",
+      "partial": "src/sections/tour/tour.html",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Small heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "text",
+          "max": 48
+        },
+        {
+          "key": "intro",
+          "label": "Intro",
+          "type": "textarea",
+          "max": 160
+        },
+        {
+          "key": "cta",
+          "label": "Button text",
+          "type": "text",
+          "max": 30
+        },
+        {
+          "key": "steps",
+          "label": "Steps",
+          "type": "items",
+          "min": 3,
+          "max": 3,
+          "itemLabel": "title",
+          "help": "Exactly three steps: the connecting line is built for three.",
+          "fields": [
+            {
+              "key": "image",
+              "label": "Photo",
+              "type": "image",
+              "ratio": "4:3 landscape",
+              "alt": "alt"
+            },
+            {
+              "key": "title",
+              "label": "Title",
+              "type": "text",
+              "max": 36
+            },
+            {
+              "key": "text",
+              "label": "Text",
+              "type": "textarea",
+              "max": 130
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "contact",
+      "title": "Visit us (contact)",
+      "icon": "phone",
+      "partial": "src/sections/contact/contact.html",
+      "description": "Address, phone, email and hours come from Practice details.",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Small heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "note",
+          "label": "Note under the details",
+          "type": "textarea",
+          "max": 160
+        }
+      ]
+    },
+    {
+      "name": "appointment",
+      "title": "Appointment form",
+      "icon": "calendar-alt",
+      "partial": "src/sections/appointment/appointment.html",
+      "description": "Requests are emailed to the address set in Practice details.",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Small heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "lede",
+          "label": "Intro",
+          "type": "textarea",
+          "max": 160
+        },
+        {
+          "key": "urgentLabel",
+          "label": "Urgent card heading",
+          "type": "text",
+          "max": 30
+        },
+        {
+          "key": "urgentText",
+          "label": "Urgent card text",
+          "type": "textarea",
+          "max": 90
+        },
+        {
+          "key": "confirmNote",
+          "label": "Note under the button",
+          "type": "text",
+          "max": 70
+        }
+      ]
+    },
+    {
+      "name": "cta",
+      "title": "Closing call to action",
+      "icon": "megaphone",
+      "partial": "src/sections/cta/cta.html",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "textarea",
+          "max": 60
+        },
+        {
+          "key": "text",
+          "label": "Text",
+          "type": "textarea",
+          "max": 140
+        }
+      ]
+    }
+  ]
 }

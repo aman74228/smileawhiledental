@@ -10,8 +10,8 @@ $route  = $routes[ $post->post_name ] ?? null;
 if ( $route && ! has_blocks( $post->post_content ) ) {
 	sw_render( $route['template'], sw_ctx( $route['key'], $route['service'] ) );
 } else {
-	$key                    = $route['key'] ?? 'page';
-	$GLOBALS['sw_page_key'] = $key;
+	$key = $route['key'] ?? 'page';
+	sw_block_page_key( $key );
 	$ctx                    = sw_ctx( $key, $route['service'] ?? null );
 	if ( ! $route ) {
 		$ctx['page']['title']       = get_the_title( $post ) . ' | ' . $ctx['site']['name'];

@@ -1,0 +1,8 @@
+/* Editor canvas: show sections edge to edge exactly as on the site; preview is not interactive
+   (clicking anywhere selects the block; text and photos are edited in the sidebar). */
+.editor-styles-wrapper { padding: 0 !important; }
+.editor-styles-wrapper .wp-block[data-type^="smileawhile/"] { max-width: none !important; margin: 0 !important; }
+.sw-block-preview { pointer-events: none; user-select: none; }
+.sw-block-preview > div { display: contents; }
+.sw-block-loading { opacity: .55; transition: opacity .2s; }
+.wp-block[data-type^="smileawhile/"].is-selected { outline: 2px solid #10768a; outline-offset: -2px; }
