@@ -169,7 +169,6 @@
 
         return el('div', blockProps,
           el(be.InspectorControls, null,
-            b.description ? el('div', { className: 'sw-block-note' }, b.description) : null,
             fields.length ? el(c.PanelBody, { title: 'Text & photos', initialOpen: true }, fields) : null,
             lists,
             changed ? el(c.PanelBody, { title: 'Reset', initialOpen: false },

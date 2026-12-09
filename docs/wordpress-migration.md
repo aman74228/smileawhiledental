@@ -1,17 +1,38 @@
 # Migrating Smileawhile Dental to WordPress
 
-> **Status (Dec 2026): stage 1 is live on the client's WordPress (Cloudways staging URL).**
-> The site runs as the generated theme **"Smileawhile Dental"**, built from this repo with
-> `npm run wp-theme` (→ `wordpress/smileawhile.zip`). It is pixel-identical to the Netlify preview:
-> all 14 pages are real WordPress pages at the same URLs, the appointment form emails the site's admin
-> address through a theme REST endpoint, and the site is set to "discourage search engines".
+> **Status (Dec 2026): stage 2 is live on the client's WordPress (Cloudways staging URL).**
+> The site runs as the theme **"Smileawhile Dental"**, generated from this repo with `npm run wp-theme`
+> (→ `wordpress/smileawhile.zip`). Every page is pixel-identical to the Netlify preview, and the content
+> is now edited in wp-admin:
 >
-> **To change anything in stage 1:** edit the repo (`src/`, `src/data/*.json`), run `npm run wp-theme`,
-> then upload the zip in Appearance → Themes → Add New → Upload (choose "Replace current with uploaded")
-> and purge the Breeze cache. Don't edit theme files on the server; they're overwritten on the next upload.
+> | What | Where in wp-admin | Feeds |
+> |---|---|---|
+> | Phone, email, address, hours, booking button text, doctor name, reviews/social links, form recipient | **Practice details** | header, footer, contact blocks, schema, every page |
+> | Patient reviews (+ which show on the homepage) | **Reviews** (+ Review categories) | homepage, Testimonials page |
+> | Team members and photos | **Team** | Our Practice page |
+> | Doctor introduction, bio, credentials | **Team → Doctor profile** | homepage, Our Practice page |
+> | Homepage text and photos, section order | **Pages → Home** (11 "Smileawhile sections" blocks) | homepage |
+> | Photo cropping | Media Library → image → **Focus point** | any photo picked in WordPress |
 >
-> **Stage 2 (the rest of this guide)** makes the content editable in wp-admin (ACF fields and CPTs) by
-> converting the templates section by section. Until then, content edits go through the repo.
+> **How it works.** `scripts/wp/compile.mjs` compiles the same HTML templates the static build uses into
+> PHP (`templates/*.php`); `inc/runtime.php` renders them with data where WordPress values override the
+> bundled defaults (`src/data/*.json`). Homepage sections are dynamic blocks (`wp/blocks.json` lists each
+> block's fields, limits and item counts; defaults live in `src/data/content.json`). The design, markup
+> and motion stay in the repo; the client edits words, photos, lists and order, not styling.
+>
+> **Proof it's identical:** `php scripts/wp/identity-test.php --saved` renders every route against
+> stubbed WordPress (with settings saved unchanged, Reviews/Team seeded, and the homepage built from
+> blocks, untouched and re-saved) and compares with `dist/`. Run it after any template change.
+>
+> **Design or code changes:** edit the repo, run `npm run wp-theme` and the identity test, then upload the
+> zip in Appearance → Themes → Add New → Upload ("Replace current with uploaded"). Content entered in
+> wp-admin is kept. Don't edit theme files on the server; they're overwritten on the next upload.
+>
+> **Not yet editable in wp-admin:** the inner pages' copy (Our Practice intro, Services pages, Privacy,
+> Terms), the technology list on service pages, and the appointment form's reason list. These still come
+> from the repo; the same block approach extends to them.
+>
+> The sections below were the original hand-porting plan; keep them for reference.
 
 
 A step-by-step guide for the developer moving this site from the Netlify preview to the client's
