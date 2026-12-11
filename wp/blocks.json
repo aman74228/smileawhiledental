@@ -1012,6 +1012,44 @@
           "help": "Pick the equipment used for this service."
         },
         {
+          "key": "cases",
+          "label": "Real results (photos)",
+          "type": "items",
+          "min": 0,
+          "max": 6,
+          "itemLabel": "title",
+          "help": "Up to 6 cases. Add an \"After\" photo to show a before/after pair. Remove all to hide the section.",
+          "fields": [
+            {
+              "key": "image",
+              "label": "Photo (the \"Before\" photo for a pair)",
+              "type": "image",
+              "ratio": "its own shape",
+              "help": "Shown uncropped, at the photo's own shape. Use the clinic's own patient photos only, with signed consent."
+            },
+            {
+              "key": "after",
+              "label": "\"After\" photo (optional)",
+              "type": "image",
+              "ratio": "same shape as Before",
+              "help": "Leave empty for a single photo.",
+              "optional": true
+            },
+            {
+              "key": "title",
+              "label": "Caption",
+              "type": "text",
+              "max": 60
+            },
+            {
+              "key": "text",
+              "label": "Short description",
+              "type": "textarea",
+              "max": 160
+            }
+          ]
+        },
+        {
           "key": "faqs",
           "label": "FAQs",
           "type": "items",

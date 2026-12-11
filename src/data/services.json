@@ -1,5 +1,5 @@
 {
-  "_readme": "Service categories (copy is DUMMY sample text unless noted). Drives the Services hub and the 6 category pages via src/templates/service.html. faqSchema is generated from faqs; keep them in sync if editing by hand (scripts regenerate it).",
+  "_readme": "Service categories (copy is DUMMY sample text unless noted). Drives the Services hub and the 6 category pages via src/templates/service.html. faqSchema is generated from faqs; keep them in sync if editing by hand (scripts regenerate it). cases = \"Real results\" photos (image, optional after = before/after pair, title, text); photos are client-supplied, usage rights to be confirmed.",
   "categories": [
     {
       "slug": "emergency-dentistry",
@@ -79,6 +79,14 @@
         {
           "q": "Can I be seen the same day?",
           "a": "We keep time aside each day for urgent problems and will always try to see you the same day when you call during office hours."
+        }
+      ],
+      "cases": [
+        {
+          "image": "case-emergency-before",
+          "after": "case-emergency-after",
+          "title": "Missing front tooth replaced",
+          "text": "A lost upper front tooth, restored to match the teeth around it."
         }
       ],
       "dummy": true,
@@ -193,6 +201,44 @@
           "a": "Placement is done with local anesthetic, and most patients say it was more comfortable than they expected. We'll give you clear aftercare advice for the first few days."
         }
       ],
+      "cases": [
+        {
+          "image": "case-implant-bridge",
+          "after": "",
+          "title": "Two-implant bridge",
+          "text": "The X-ray, the implants healing, and the finished teeth that look and work like natural ones."
+        },
+        {
+          "image": "case-all-on-4-stages",
+          "after": "",
+          "title": "All-on-4, start to finish",
+          "text": "Four implants placed, the new teeth fitted, and the finished smile."
+        },
+        {
+          "image": "case-all-on-4-xray",
+          "after": "",
+          "title": "Full-arch implants",
+          "text": "A complete new smile, and the X-ray showing the implants that hold it in place."
+        },
+        {
+          "image": "case-all-on-4-prosthesis",
+          "after": "",
+          "title": "A finished full-arch bridge",
+          "text": "Fixed teeth that stay in, made to fit one patient’s mouth."
+        },
+        {
+          "image": "case-overdenture-options",
+          "after": "",
+          "title": "Implant denture options",
+          "text": "From snap-in dentures to fixed All-on-4 teeth, we’ll explain which suits you."
+        },
+        {
+          "image": "case-missing-tooth-options",
+          "after": "",
+          "title": "Ways to replace one missing tooth",
+          "text": "A flipper, a bridge, a Maryland bridge or a single implant: we’ll talk through each."
+        }
+      ],
       "dummy": true,
       "image": "service-dental-implants",
       "faqSchema": {
@@ -293,6 +339,7 @@
           "a": "Early gum disease can often be reversed with professional cleaning and good home care. More advanced disease can be controlled with treatment and regular maintenance."
         }
       ],
+      "cases": [],
       "dummy": true,
       "image": "service-periodontal-treatment",
       "faqSchema": {
@@ -417,6 +464,38 @@
           "a": "We work with many dental insurance plans and will help you understand your benefits. Call us to check your plan."
         }
       ],
+      "cases": [
+        {
+          "image": "case-rct-before",
+          "after": "case-rct-after",
+          "title": "Root canal treatment",
+          "text": "An infected root cleaned, filled and sealed, saving the natural tooth."
+        },
+        {
+          "image": "case-crowns",
+          "after": "",
+          "title": "Custom ceramic crowns",
+          "text": "Crowns shaped and shaded to blend in with the patient’s own teeth."
+        },
+        {
+          "image": "case-partial-denture",
+          "after": "",
+          "title": "Flexible partial denture",
+          "text": "A light, comfortable way to fill gaps where a few teeth are missing."
+        },
+        {
+          "image": "case-denture-tryin",
+          "after": "",
+          "title": "New dentures at try-in",
+          "text": "You see and approve the look of your new teeth before they’re finished."
+        },
+        {
+          "image": "case-full-dentures",
+          "after": "",
+          "title": "Full dentures",
+          "text": "A finished upper and lower set, made to fit comfortably and look natural."
+        }
+      ],
       "dummy": true,
       "image": "service-general-dentistry",
       "faqSchema": {
@@ -529,6 +608,14 @@
           "a": "With good care and regular check-ups, porcelain veneers can last many years. We'll explain how to look after them."
         }
       ],
+      "cases": [
+        {
+          "image": "case-whitening-before",
+          "after": "case-whitening-after",
+          "title": "Professional teeth whitening",
+          "text": "Several shades brighter, checked against the shade guide before and after."
+        }
+      ],
       "dummy": true,
       "image": "service-cosmetic-dentistry",
       "faqSchema": {
@@ -609,6 +696,14 @@
         {
           "q": "Am I too old for aligners?",
           "a": "There's no upper age limit. As long as your teeth and gums are healthy, aligners can work at any adult age."
+        }
+      ],
+      "cases": [
+        {
+          "image": "case-aligners",
+          "after": "",
+          "title": "Clear aligner results",
+          "text": "Crowding, spacing, overjet, overbite, midline and open bite, before and after."
         }
       ],
       "dummy": true,

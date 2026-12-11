@@ -166,6 +166,10 @@ function sw_service_finish( $svc ) {
 	if ( '' === trim( (string) ( $svc['notice'] ?? '' ) ) ) {
 		unset( $svc['notice'] );
 	}
+	// Real results: a case needs a photo; an "After" photo makes it a before/after pair.
+	$svc['cases'] = array_values( array_filter( $svc['cases'] ?? [], function ( $c ) {
+		return '' !== ( $c['image'] ?? '' );
+	} ) );
 	$svc['faqSchema'] = [
 		'@context'   => 'https://schema.org',
 		'@type'      => 'FAQPage',

@@ -1361,5 +1361,530 @@
       "unsplashId": "ux18C551ghI",
       "url": "https://unsplash.com/photos/ux18C551ghI"
     }
+  },
+  "case-emergency-before": {
+    "alt": "Before: smile with a missing upper front tooth",
+    "crops": {
+      "full": {
+        "width": 1000,
+        "height": 611,
+        "files": [
+          {
+            "w": 480,
+            "h": 293,
+            "avif": "case-emergency-before-full-480.avif",
+            "webp": "case-emergency-before-full-480.webp"
+          },
+          {
+            "w": 800,
+            "h": 489,
+            "avif": "case-emergency-before-full-800.avif",
+            "webp": "case-emergency-before-full-800.webp"
+          },
+          {
+            "w": 1000,
+            "h": 611,
+            "avif": "case-emergency-before-full-1000.avif",
+            "webp": "case-emergency-before-full-1000.webp"
+          }
+        ]
+      }
+    },
+    "dir": "/images/cases/",
+    "dummy": true,
+    "note": "Client-supplied photo: confirm it is the practice's own patient (with signed photo consent) or licensed, before launch",
+    "source": "assets/images/emergency-dentistry.jpg"
+  },
+  "case-emergency-after": {
+    "alt": "After: the front tooth replaced, a complete natural-looking smile",
+    "crops": {
+      "full": {
+        "width": 1000,
+        "height": 612,
+        "files": [
+          {
+            "w": 480,
+            "h": 294,
+            "avif": "case-emergency-after-full-480.avif",
+            "webp": "case-emergency-after-full-480.webp"
+          },
+          {
+            "w": 800,
+            "h": 490,
+            "avif": "case-emergency-after-full-800.avif",
+            "webp": "case-emergency-after-full-800.webp"
+          },
+          {
+            "w": 1000,
+            "h": 612,
+            "avif": "case-emergency-after-full-1000.avif",
+            "webp": "case-emergency-after-full-1000.webp"
+          }
+        ]
+      }
+    },
+    "dir": "/images/cases/",
+    "dummy": true,
+    "note": "Client-supplied photo: confirm it is the practice's own patient (with signed photo consent) or licensed, before launch",
+    "source": "assets/images/emergency-dentistry.jpg"
+  },
+  "case-whitening-before": {
+    "alt": "Before whitening: darker teeth next to a shade guide",
+    "crops": {
+      "full": {
+        "width": 1000,
+        "height": 495,
+        "files": [
+          {
+            "w": 480,
+            "h": 238,
+            "avif": "case-whitening-before-full-480.avif",
+            "webp": "case-whitening-before-full-480.webp"
+          },
+          {
+            "w": 800,
+            "h": 396,
+            "avif": "case-whitening-before-full-800.avif",
+            "webp": "case-whitening-before-full-800.webp"
+          },
+          {
+            "w": 1000,
+            "h": 495,
+            "avif": "case-whitening-before-full-1000.avif",
+            "webp": "case-whitening-before-full-1000.webp"
+          }
+        ]
+      }
+    },
+    "dir": "/images/cases/",
+    "dummy": true,
+    "note": "Client-supplied photo: confirm it is the practice's own patient (with signed photo consent) or licensed, before launch",
+    "source": "assets/images/teeth-whitening-2-licence-confirmed.webp"
+  },
+  "case-whitening-after": {
+    "alt": "After whitening: noticeably brighter teeth next to a shade guide",
+    "crops": {
+      "full": {
+        "width": 1000,
+        "height": 495,
+        "files": [
+          {
+            "w": 480,
+            "h": 238,
+            "avif": "case-whitening-after-full-480.avif",
+            "webp": "case-whitening-after-full-480.webp"
+          },
+          {
+            "w": 800,
+            "h": 396,
+            "avif": "case-whitening-after-full-800.avif",
+            "webp": "case-whitening-after-full-800.webp"
+          },
+          {
+            "w": 1000,
+            "h": 495,
+            "avif": "case-whitening-after-full-1000.avif",
+            "webp": "case-whitening-after-full-1000.webp"
+          }
+        ]
+      }
+    },
+    "dir": "/images/cases/",
+    "dummy": true,
+    "note": "Client-supplied photo: confirm it is the practice's own patient (with signed photo consent) or licensed, before launch",
+    "source": "assets/images/teeth-whitening-2-licence-confirmed.webp"
+  },
+  "case-rct-before": {
+    "alt": "Before: X-ray of an upper tooth with an infected root",
+    "crops": {
+      "full": {
+        "width": 470,
+        "height": 345,
+        "files": [
+          {
+            "w": 470,
+            "h": 345,
+            "avif": "case-rct-before-full-470.avif",
+            "webp": "case-rct-before-full-470.webp"
+          }
+        ]
+      }
+    },
+    "dir": "/images/cases/",
+    "dummy": true,
+    "note": "Client-supplied photo: confirm it is the practice's own patient (with signed photo consent) or licensed, before launch",
+    "source": "assets/images/rct-case1.jpg"
+  },
+  "case-rct-after": {
+    "alt": "After: X-ray showing the roots cleaned, filled and sealed",
+    "crops": {
+      "full": {
+        "width": 470,
+        "height": 345,
+        "files": [
+          {
+            "w": 470,
+            "h": 345,
+            "avif": "case-rct-after-full-470.avif",
+            "webp": "case-rct-after-full-470.webp"
+          }
+        ]
+      }
+    },
+    "dir": "/images/cases/",
+    "dummy": true,
+    "note": "Client-supplied photo: confirm it is the practice's own patient (with signed photo consent) or licensed, before launch",
+    "source": "assets/images/rct-case1b.jpg"
+  },
+  "case-implant-bridge": {
+    "alt": "Implant bridge: X-ray of two implants, healing, and the finished teeth",
+    "crops": {
+      "full": {
+        "width": 1294,
+        "height": 765,
+        "files": [
+          {
+            "w": 480,
+            "h": 284,
+            "avif": "case-implant-bridge-full-480.avif",
+            "webp": "case-implant-bridge-full-480.webp"
+          },
+          {
+            "w": 800,
+            "h": 473,
+            "avif": "case-implant-bridge-full-800.avif",
+            "webp": "case-implant-bridge-full-800.webp"
+          },
+          {
+            "w": 1200,
+            "h": 709,
+            "avif": "case-implant-bridge-full-1200.avif",
+            "webp": "case-implant-bridge-full-1200.webp"
+          },
+          {
+            "w": 1294,
+            "h": 765,
+            "avif": "case-implant-bridge-full-1294.avif",
+            "webp": "case-implant-bridge-full-1294.webp"
+          }
+        ]
+      }
+    },
+    "dir": "/images/cases/",
+    "dummy": true,
+    "note": "Client-supplied photo: confirm it is the practice's own patient (with signed photo consent) or licensed, before launch",
+    "source": "assets/images/implant.png"
+  },
+  "case-all-on-4-xray": {
+    "alt": "Full-arch implant smile with the X-ray showing the implants underneath",
+    "crops": {
+      "full": {
+        "width": 531,
+        "height": 565,
+        "files": [
+          {
+            "w": 480,
+            "h": 511,
+            "avif": "case-all-on-4-xray-full-480.avif",
+            "webp": "case-all-on-4-xray-full-480.webp"
+          },
+          {
+            "w": 531,
+            "h": 565,
+            "avif": "case-all-on-4-xray-full-531.avif",
+            "webp": "case-all-on-4-xray-full-531.webp"
+          }
+        ]
+      }
+    },
+    "dir": "/images/cases/",
+    "dummy": true,
+    "note": "Client-supplied photo: confirm it is the practice's own patient (with signed photo consent) or licensed, before launch",
+    "source": "assets/images/all-on-4-dental-implants-houston.jpg"
+  },
+  "case-all-on-4-stages": {
+    "alt": "All-on-4 treatment: implants placed, new teeth fitted, and the finished smile",
+    "crops": {
+      "full": {
+        "width": 800,
+        "height": 991,
+        "files": [
+          {
+            "w": 480,
+            "h": 595,
+            "avif": "case-all-on-4-stages-full-480.avif",
+            "webp": "case-all-on-4-stages-full-480.webp"
+          },
+          {
+            "w": 800,
+            "h": 991,
+            "avif": "case-all-on-4-stages-full-800.avif",
+            "webp": "case-all-on-4-stages-full-800.webp"
+          }
+        ]
+      }
+    },
+    "dir": "/images/cases/",
+    "dummy": true,
+    "note": "Client-supplied photo: confirm it is the practice's own patient (with signed photo consent) or licensed, before launch",
+    "source": "assets/images/dental-all-on-4-implants-cost.webp"
+  },
+  "case-all-on-4-prosthesis": {
+    "alt": "A finished full-arch implant prosthesis",
+    "crops": {
+      "full": {
+        "width": 625,
+        "height": 600,
+        "files": [
+          {
+            "w": 480,
+            "h": 461,
+            "avif": "case-all-on-4-prosthesis-full-480.avif",
+            "webp": "case-all-on-4-prosthesis-full-480.webp"
+          },
+          {
+            "w": 625,
+            "h": 600,
+            "avif": "case-all-on-4-prosthesis-full-625.avif",
+            "webp": "case-all-on-4-prosthesis-full-625.webp"
+          }
+        ]
+      }
+    },
+    "dir": "/images/cases/",
+    "dummy": true,
+    "note": "Client-supplied photo: confirm it is the practice's own patient (with signed photo consent) or licensed, before launch",
+    "source": "assets/images/img-all-on-4-dental-implants-1.webp"
+  },
+  "case-overdenture-options": {
+    "alt": "Diagram of implant denture options: locator, bar-retained, fixed hybrid and All-on-4",
+    "crops": {
+      "full": {
+        "width": 1024,
+        "height": 1024,
+        "files": [
+          {
+            "w": 480,
+            "h": 480,
+            "avif": "case-overdenture-options-full-480.avif",
+            "webp": "case-overdenture-options-full-480.webp"
+          },
+          {
+            "w": 800,
+            "h": 800,
+            "avif": "case-overdenture-options-full-800.avif",
+            "webp": "case-overdenture-options-full-800.webp"
+          },
+          {
+            "w": 1024,
+            "h": 1024,
+            "avif": "case-overdenture-options-full-1024.avif",
+            "webp": "case-overdenture-options-full-1024.webp"
+          }
+        ]
+      }
+    },
+    "dir": "/images/cases/",
+    "dummy": true,
+    "note": "Client-supplied photo: confirm it is the practice's own patient (with signed photo consent) or licensed, before launch",
+    "source": "assets/images/overdenture.png"
+  },
+  "case-missing-tooth-options": {
+    "alt": "Options for replacing a missing tooth: flipper, bridge, Maryland bridge or single implant",
+    "crops": {
+      "full": {
+        "width": 1000,
+        "height": 1000,
+        "files": [
+          {
+            "w": 480,
+            "h": 480,
+            "avif": "case-missing-tooth-options-full-480.avif",
+            "webp": "case-missing-tooth-options-full-480.webp"
+          },
+          {
+            "w": 800,
+            "h": 800,
+            "avif": "case-missing-tooth-options-full-800.avif",
+            "webp": "case-missing-tooth-options-full-800.webp"
+          },
+          {
+            "w": 1000,
+            "h": 1000,
+            "avif": "case-missing-tooth-options-full-1000.avif",
+            "webp": "case-missing-tooth-options-full-1000.webp"
+          }
+        ]
+      }
+    },
+    "dir": "/images/cases/",
+    "dummy": true,
+    "note": "Client-supplied photo: confirm it is the practice's own patient (with signed photo consent) or licensed, before launch",
+    "source": "assets/images/options-for-replacing-a-missing-tooth.jpg"
+  },
+  "case-denture-tryin": {
+    "alt": "A new set of teeth at the wax try-in stage",
+    "crops": {
+      "full": {
+        "width": 1217,
+        "height": 1510,
+        "files": [
+          {
+            "w": 480,
+            "h": 596,
+            "avif": "case-denture-tryin-full-480.avif",
+            "webp": "case-denture-tryin-full-480.webp"
+          },
+          {
+            "w": 800,
+            "h": 993,
+            "avif": "case-denture-tryin-full-800.avif",
+            "webp": "case-denture-tryin-full-800.webp"
+          },
+          {
+            "w": 1200,
+            "h": 1489,
+            "avif": "case-denture-tryin-full-1200.avif",
+            "webp": "case-denture-tryin-full-1200.webp"
+          },
+          {
+            "w": 1217,
+            "h": 1510,
+            "avif": "case-denture-tryin-full-1217.avif",
+            "webp": "case-denture-tryin-full-1217.webp"
+          }
+        ]
+      }
+    },
+    "dir": "/images/cases/",
+    "dummy": true,
+    "note": "Client-supplied photo: confirm it is the practice's own patient (with signed photo consent) or licensed, before launch",
+    "source": "assets/images/lab-denture-tryin.png"
+  },
+  "case-full-dentures": {
+    "alt": "A finished set of upper and lower full dentures",
+    "crops": {
+      "full": {
+        "width": 1382,
+        "height": 1045,
+        "files": [
+          {
+            "w": 480,
+            "h": 363,
+            "avif": "case-full-dentures-full-480.avif",
+            "webp": "case-full-dentures-full-480.webp"
+          },
+          {
+            "w": 800,
+            "h": 605,
+            "avif": "case-full-dentures-full-800.avif",
+            "webp": "case-full-dentures-full-800.webp"
+          },
+          {
+            "w": 1200,
+            "h": 907,
+            "avif": "case-full-dentures-full-1200.avif",
+            "webp": "case-full-dentures-full-1200.webp"
+          },
+          {
+            "w": 1382,
+            "h": 1045,
+            "avif": "case-full-dentures-full-1382.avif",
+            "webp": "case-full-dentures-full-1382.webp"
+          }
+        ]
+      }
+    },
+    "dir": "/images/cases/",
+    "dummy": true,
+    "note": "Client-supplied photo: confirm it is the practice's own patient (with signed photo consent) or licensed, before launch",
+    "source": "assets/images/full-dentures.png"
+  },
+  "case-crowns": {
+    "alt": "Custom ceramic crowns made for a patient, on and off the model",
+    "crops": {
+      "full": {
+        "width": 1378,
+        "height": 1330,
+        "files": [
+          {
+            "w": 480,
+            "h": 463,
+            "avif": "case-crowns-full-480.avif",
+            "webp": "case-crowns-full-480.webp"
+          },
+          {
+            "w": 800,
+            "h": 772,
+            "avif": "case-crowns-full-800.avif",
+            "webp": "case-crowns-full-800.webp"
+          },
+          {
+            "w": 1200,
+            "h": 1158,
+            "avif": "case-crowns-full-1200.avif",
+            "webp": "case-crowns-full-1200.webp"
+          },
+          {
+            "w": 1378,
+            "h": 1330,
+            "avif": "case-crowns-full-1378.avif",
+            "webp": "case-crowns-full-1378.webp"
+          }
+        ]
+      }
+    },
+    "dir": "/images/cases/",
+    "dummy": true,
+    "note": "Client-supplied photo: confirm it is the practice's own patient (with signed photo consent) or licensed, before launch",
+    "source": "assets/images/crowns-collage.png"
+  },
+  "case-partial-denture": {
+    "alt": "A flexible partial denture",
+    "crops": {
+      "full": {
+        "width": 500,
+        "height": 332,
+        "files": [
+          {
+            "w": 480,
+            "h": 319,
+            "avif": "case-partial-denture-full-480.avif",
+            "webp": "case-partial-denture-full-480.webp"
+          },
+          {
+            "w": 500,
+            "h": 332,
+            "avif": "case-partial-denture-full-500.avif",
+            "webp": "case-partial-denture-full-500.webp"
+          }
+        ]
+      }
+    },
+    "dir": "/images/cases/",
+    "dummy": true,
+    "note": "Client-supplied photo: confirm it is the practice's own patient (with signed photo consent) or licensed, before launch",
+    "source": "assets/images/partial-denture.jpg"
+  },
+  "case-aligners": {
+    "alt": "Clear aligner results: crowding, spacing, overjet, overbite, midline and open bite, before and after",
+    "crops": {
+      "full": {
+        "width": 351,
+        "height": 750,
+        "files": [
+          {
+            "w": 351,
+            "h": 750,
+            "avif": "case-aligners-full-351.avif",
+            "webp": "case-aligners-full-351.webp"
+          }
+        ]
+      }
+    },
+    "dir": "/images/cases/",
+    "dummy": true,
+    "note": "Client-supplied photo: confirm it is the practice's own patient (with signed photo consent) or licensed, before launch",
+    "source": "assets/images/aligner.webp"
   }
 }

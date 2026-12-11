@@ -1,5 +1,5 @@
 // Inner-page widgets: page-hero entrance, accordions, review filters, gallery.
-import { gsap, SplitText, EASE, DUR, STAGGER, isReduced } from './motion.js';
+import { gsap, SplitText, EASE, DUR, STAGGER, isReduced, lockScroll } from './motion.js';
 
 function pageHero() {
   const title = document.querySelector('.page-hero [data-hero-title]');
@@ -50,10 +50,52 @@ function reviewFilters() {
   }));
 }
 
+// Real results (service pages): tap a case photo to view it larger in a native <dialog>
+// (focus trap, Esc and inert background come from the browser). The same <picture> sources are
+// reused with a larger `sizes`, so the browser picks a sharper file.
+function caseLightbox() {
+  const triggers = document.querySelectorAll('[data-case-open]');
+  if (!triggers.length) return;
+  const dlg = document.createElement('dialog');
+  dlg.className = 'lightbox';
+  dlg.setAttribute('aria-labelledby', 'lightbox-title');
+  dlg.innerHTML = `<div class="lightbox__inner">
+    <button class="lightbox__close" type="button" aria-label="Close"><svg aria-hidden="true"><use href="#ui-close"/></svg></button>
+    <div class="lightbox__media"></div>
+    <p class="lightbox__cap"><strong id="lightbox-title"></strong><span></span></p>
+  </div>`;
+  document.body.append(dlg);
+  const media = dlg.querySelector('.lightbox__media');
+  let opener = null;
+  const close = () => dlg.close();
+  dlg.querySelector('.lightbox__close').addEventListener('click', close);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });   // backdrop
+  dlg.addEventListener('close', () => { lockScroll(false); media.replaceChildren(); opener?.focus(); });
+  triggers.forEach((btn) => btn.addEventListener('click', () => {
+    opener = btn;
+    const fig = btn.closest('figure');
+    const pair = btn.querySelectorAll('.case__half').length > 0;
+    media.classList.toggle('lightbox__media--pair', pair);
+    const parts = pair ? [...btn.querySelectorAll('.case__half')] : [btn.querySelector('picture')];
+    media.replaceChildren(...parts.map((part) => {
+      const el = part.cloneNode(true);
+      el.querySelectorAll('source, img').forEach((n) => n.setAttribute('sizes', pair ? '(min-width: 48rem) 45vw, 92vw' : '92vw'));
+      el.querySelectorAll('img').forEach((n) => { n.loading = 'eager'; n.removeAttribute('class'); });
+      return el;
+    }));
+    dlg.querySelector('#lightbox-title').textContent = fig.querySelector('.case__name')?.textContent || '';
+    dlg.querySelector('.lightbox__cap span').textContent = fig.querySelector('.case__text')?.textContent || '';
+    lockScroll(true);
+    dlg.showModal();
+    if (!isReduced()) gsap.fromTo(dlg.querySelector('.lightbox__inner'), { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: DUR.base, ease: EASE });
+  }));
+}
+
 export function initPageWidgets() {
   pageHero();
   accordions();
   reviewFilters();
+  caseLightbox();
   initScrollSpy();
 }
 

@@ -191,6 +191,56 @@ section[id], [id].service-item { scroll-margin-top: calc(var(--header-h) + 16px)
   .service-body__content { grid-column: 5 / span 8; }
 }
 
+/* ---------- Real results (service pages) ---------- */
+.cases { margin-top: var(--space-12); }
+.cases__title { margin-top: var(--space-4); }
+.cases__lede { margin-top: var(--space-3); color: var(--color-text-secondary); }
+.cases__list { margin-top: var(--space-8); column-gap: var(--space-5); }
+.case { break-inside: avoid; margin-bottom: var(--space-8); }
+.case__fig { margin: 0; }
+.case__media { position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--color-border); border-radius: var(--radius-xl); overflow: hidden; background: var(--teal-25); cursor: zoom-in; text-align: left; }
+.case__media:focus-visible { outline: 2px solid var(--teal-600); outline-offset: 3px; }
+.case__half { position: relative; display: block; }
+.case__img { display: block; width: 100%; height: auto; transition: transform var(--dur-slow, 0.7s) cubic-bezier(0.16, 1, 0.3, 1); }
+.case--pair .case__media { display: grid; gap: 3px; background: #fff; }
+.case__tag { position: absolute; top: var(--space-3); left: var(--space-3); padding: 4px 10px; border-radius: 999px; font-size: 0.6875rem; font-weight: var(--fw-medium); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text); background: rgb(255 255 255 / 0.92); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+.case__tag--after { color: #fff; background: var(--teal-600); }
+.case__zoom { position: absolute; right: var(--space-3); bottom: var(--space-3); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--color-text); background: rgb(255 255 255 / 0.92); box-shadow: 0 2px 8px rgb(0 0 0 / 0.15); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+.case__zoom svg { width: 16px; height: 16px; }
+.case__cap { margin-top: var(--space-3); }
+.case__name { display: block; font-weight: var(--fw-medium); }
+.case__text { display: block; margin-top: 2px; font-size: var(--fs-small); color: var(--color-text-secondary); line-height: 1.55; }
+.cases__note { margin-top: 0; font-size: var(--fs-small); color: var(--color-text-muted); }
+@media (hover: hover) and (pointer: fine) {
+  .case__zoom { opacity: 0; transform: scale(0.9); transition: opacity 0.25s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+  .case__media:hover .case__img { transform: scale(1.025); }
+  .case__media:hover .case__zoom, .case__media:focus-visible .case__zoom { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .case__img, .case__zoom { transition: none; } }
+@media (min-width: 40rem) {
+  .cases__list { columns: 2; }
+  .case--pair { column-span: all; }
+  .case--pair .case__media { grid-template-columns: 1fr 1fr; }
+}
+
+/* Lightbox (native <dialog>, created by pages.js) */
+.lightbox { width: min(100% - 2rem, 72rem); max-width: none; max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: var(--radius-2xl); background: var(--slate-0); color: var(--color-text); overflow: auto; overscroll-behavior: contain; }
+.lightbox::backdrop { background: rgb(10 20 25 / 0.72); backdrop-filter: blur(4px); }
+.lightbox__inner { position: relative; padding: var(--space-4); }
+.lightbox__media { display: grid; gap: 3px; border-radius: var(--radius-xl); overflow: hidden; }
+.lightbox__media img { display: block; width: 100%; height: auto; max-height: calc(100dvh - 9rem); object-fit: contain; background: var(--teal-25); }
+.lightbox__media--pair img { max-height: calc((100dvh - 9rem) / 2); }
+.lightbox__cap { margin-top: var(--space-3); padding-right: var(--space-12); }
+.lightbox__cap strong { display: block; font-weight: var(--fw-medium); }
+.lightbox__cap span { display: block; font-size: var(--fs-small); color: var(--color-text-secondary); }
+.lightbox__close { position: absolute; z-index: 1; top: var(--space-6); right: var(--space-6); display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; color: var(--color-text); background: rgb(255 255 255 / 0.94); box-shadow: 0 2px 10px rgb(0 0 0 / 0.18); cursor: pointer; }
+.lightbox__close svg { width: 20px; height: 20px; }
+.lightbox__close:focus-visible { outline: 2px solid var(--teal-600); outline-offset: 2px; }
+@media (min-width: 48rem) {
+  .lightbox__media--pair { grid-template-columns: 1fr 1fr; }
+  .lightbox__media--pair img { max-height: calc(100dvh - 9rem); }
+}
+
 /* ---------- FAQ accordion ---------- */
 .faq { margin-top: var(--space-12); }
 .faq__list { margin-top: var(--space-6); border-top: 1px solid var(--color-border); }

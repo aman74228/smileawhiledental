@@ -47,9 +47,10 @@
             return el(c.Button, { variant: 'secondary', onClick: o.open }, mediaId ? 'Replace photo' : 'Choose photo');
           },
         })),
-      props.isChanged ? el(c.Button, { variant: 'link', isDestructive: true, onClick: props.onReset, className: 'sw-image-field__reset' }, 'Use original photo') : null,
+      f.optional && value ? el(c.Button, { variant: 'link', isDestructive: true, onClick: function () { onChange('', ''); }, className: 'sw-image-field__reset' }, 'Remove photo') : null,
+      props.isChanged && !(f.optional && !value) ? el(c.Button, { variant: 'link', isDestructive: true, onClick: props.onReset, className: 'sw-image-field__reset' }, 'Use original photo') : null,
       el('p', { className: 'components-base-control__help' },
-        'The website crops photos to fit. In the Media Library window, set "Focus point" on the photo to keep faces in view.')
+        f.help || 'The website crops photos to fit. In the Media Library window, set "Focus point" on the photo to keep faces in view.')
     );
   }
 

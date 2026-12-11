@@ -34,6 +34,7 @@
       <ul role="list">
         {{#each service.items as it}}<li><a class="service-nav__link" href="#{{it.slug}}" data-spy-link>{{it.name}}</a></li>{{/each}}
         <li><a class="service-nav__link" href="#what-to-expect" data-spy-link>What to expect</a></li>
+        {{#if service.cases}}<li><a class="service-nav__link" href="#results" data-spy-link>Real results</a></li>{{/if}}
         <li><a class="service-nav__link" href="#faq" data-spy-link>FAQs</a></li>
       </ul>
     </nav>
@@ -74,6 +75,35 @@
           {{/each}}
         </ul>
         <a class="link service-tech__more" href="/#technology">See all our technology</a>
+      </section>
+      {{/if}}
+
+      {{#if service.cases}}
+      <section class="cases" id="results" aria-labelledby="results-title" data-spy-target>
+        <p class="eyebrow" data-reveal>Real results</p>
+        <h2 class="t-h2 cases__title" id="results-title" data-reveal>Our work, up close</h2>
+        <p class="cases__lede" data-reveal>A few examples of treatment at our practice. Tap a photo to see it larger.</p>
+        <ul class="cases__list" role="list">
+          {{#each service.cases as c}}
+          <li class="case{{#if c.after}} case--pair{{/if}}" data-reveal>
+            <figure class="case__fig">
+              <button class="case__media" type="button" data-case-open aria-label="See larger: {{c.title}}">
+                {{#if c.after}}
+                <span class="case__half"><!-- @picture {{c.image}} full class="case__img" sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 100vw" --><span class="case__tag">Before</span></span>
+                <span class="case__half"><!-- @picture {{c.after}} full class="case__img" sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 100vw" --><span class="case__tag case__tag--after">After</span></span>
+                {{/if}}
+                {{#unless c.after}}<!-- @picture {{c.image}} full class="case__img" sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 100vw" -->{{/unless}}
+                <span class="case__zoom" aria-hidden="true"><svg><use href="#ui-expand"/></svg></span>
+              </button>
+              <figcaption class="case__cap" data-dummy="true" data-note="Draft caption: confirm with the practice">
+                <strong class="case__name">{{c.title}}</strong>
+                {{#if c.text}}<span class="case__text">{{c.text}}</span>{{/if}}
+              </figcaption>
+            </figure>
+          </li>
+          {{/each}}
+        </ul>
+        <p class="cases__note" data-dummy="true" data-note="Add 'Photos shown with patient permission.' once consent for every photo is confirmed">Individual results vary.</p>
       </section>
       {{/if}}
 

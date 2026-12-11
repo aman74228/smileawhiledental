@@ -16,6 +16,7 @@
 > | Our Practice: doctor photo, team intro, gallery (5 photos + captions), directions, hours text | **Pages → Our Practice** | Our Practice |
 > | Services hub, Testimonials, Contact section text | **Pages → Services / Testimonials / Contact** | those pages |
 > | Each service: summary, intro, photo, treatments, 3 steps, technology used, FAQs (+ FAQ schema) | **Pages → Services → (service)**, "Service details" block | service page, Services hub card, header menu |
+> | Each service's "Real results" photos (up to 6; single photos or before/after pairs, with captions) | same block → **Real results (photos)** | service page (section hidden when empty) |
 > | Privacy and Terms wording, "sample text" notice, last-updated line | **Pages → Privacy / Terms** (text edited directly on the page) | those pages |
 > | Photo cropping | Media Library → image → **Focus point** | any photo picked in WordPress |
 >
@@ -35,6 +36,12 @@
 > **Design or code changes:** edit the repo, run `npm run wp-theme` and the identity test, then upload the
 > zip in Appearance → Themes → Add New → Upload ("Replace current with uploaded"). Content entered in
 > wp-admin is kept. Don't edit theme files on the server; they're overwritten on the next upload.
+>
+> **Client case photos:** the 15 photos the practice sent (`assets/images/`, processed by `npm run images -- cases`
+> into `public/images/cases/`) fill the "Real results" sections. They are flagged as sample content (review
+> mode `?review=1` and the build's content guard list them) until the practice confirms each is its own
+> patient with signed photo consent, or licensed. Several look like they came from other practices'
+> websites; remove any that aren't cleared before launch.
 >
 > **Not yet editable in wp-admin:** the appointment form's reason list, the 404 page, and the service
 > pages' names and web addresses (fixed, since the menu and schema depend on them). These still come

@@ -5,7 +5,7 @@
 // Output:          public/images/holland/<name>-<ratio>-<width>.{avif,webp}
 //                  src/data/images.json
 import sharp from 'sharp';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -16,6 +16,11 @@ const OUT = path.join(root, 'public/images/holland');
 const STOCK_SRC = path.join(root, 'assets/images/stock/_source');
 const STOCK_OUT = path.join(root, 'public/images/stock');
 const WIDTHS = [480, 800, 1200, 1600];
+// Client case photos (service pages → "Real results"): originals in assets/images → public/images/cases.
+// Not colour-graded (before/after colour must stay true). Crop key "full" = the photo's own shape.
+const CASES_SRC = path.join(root, 'assets/images');
+const CASES_OUT = path.join(root, 'public/images/cases');
+const CASE_NOTE = 'Client-supplied photo: confirm it is the practice\'s own patient (with signed photo consent) or licensed, before launch';
 
 // One house grade so phone photos from different rooms sit together:
 // slightly lower saturation, gentle contrast, neutralise the olive wall cast
@@ -114,6 +119,27 @@ const PHOTOS = [
     { name: 'tour-checkup', file: 'caroline-lm-ux18C551ghI-unsplash.jpg', credit: 'Caroline LM', id: 'ux18C551ghI',
       crops: { '4x3': { focus: [0.5, 0.35] } }, alt: 'A dental mirror and probe for a gentle check-up' },
   ].map((p) => ({ ...p, stock: true, dummy: true, note: `Dummy stock photo (Unsplash · ${p.credit}): replace with practice photography` })),
+  // ---------- CLIENT CASE PHOTOS (sent by the practice; usage rights to be confirmed) ----------
+  // box: crop in source pixels (splits stacked before/after collages, trims screenshot UI). Omit = whole photo.
+  ...[
+    { name: 'case-emergency-before', file: 'emergency-dentistry.jpg', box: { left: 0, top: 0, width: 1000, height: 611 }, alt: 'Before: smile with a missing upper front tooth' },
+    { name: 'case-emergency-after', file: 'emergency-dentistry.jpg', box: { left: 0, top: 611, width: 1000, height: 612 }, alt: 'After: the front tooth replaced, a complete natural-looking smile' },
+    { name: 'case-whitening-before', file: 'teeth-whitening-2-licence-confirmed.webp', box: { left: 0, top: 2, width: 1000, height: 495 }, alt: 'Before whitening: darker teeth next to a shade guide' },
+    { name: 'case-whitening-after', file: 'teeth-whitening-2-licence-confirmed.webp', box: { left: 0, top: 503, width: 1000, height: 495 }, alt: 'After whitening: noticeably brighter teeth next to a shade guide' },
+    { name: 'case-rct-before', file: 'rct-case1.jpg', box: { left: 30, top: 30, width: 470, height: 345 }, alt: 'Before: X-ray of an upper tooth with an infected root' },
+    { name: 'case-rct-after', file: 'rct-case1b.jpg', box: { left: 30, top: 30, width: 470, height: 345 }, alt: 'After: X-ray showing the roots cleaned, filled and sealed' },
+    { name: 'case-implant-bridge', file: 'implant.png', box: { left: 0, top: 0, width: 1294, height: 765 }, alt: 'Implant bridge: X-ray of two implants, healing, and the finished teeth' },
+    { name: 'case-all-on-4-xray', file: 'all-on-4-dental-implants-houston.jpg', alt: 'Full-arch implant smile with the X-ray showing the implants underneath' },
+    { name: 'case-all-on-4-stages', file: 'dental-all-on-4-implants-cost.webp', alt: 'All-on-4 treatment: implants placed, new teeth fitted, and the finished smile' },
+    { name: 'case-all-on-4-prosthesis', file: 'img-all-on-4-dental-implants-1.webp', alt: 'A finished full-arch implant prosthesis' },
+    { name: 'case-overdenture-options', file: 'overdenture.png', alt: 'Diagram of implant denture options: locator, bar-retained, fixed hybrid and All-on-4' },
+    { name: 'case-missing-tooth-options', file: 'options-for-replacing-a-missing-tooth.jpg', alt: 'Options for replacing a missing tooth: flipper, bridge, Maryland bridge or single implant' },
+    { name: 'case-denture-tryin', file: 'lab-denture-tryin.png', box: { left: 0, top: 0, width: 1217, height: 1510 }, alt: 'A new set of teeth at the wax try-in stage' },
+    { name: 'case-full-dentures', file: 'full-dentures.png', box: { left: 10, top: 0, width: 1382, height: 1045 }, alt: 'A finished set of upper and lower full dentures' },
+    { name: 'case-crowns', file: 'crowns-collage.png', box: { left: 0, top: 0, width: 1378, height: 1330 }, alt: 'Custom ceramic crowns made for a patient, on and off the model' },
+    { name: 'case-partial-denture', file: 'partial-denture.jpg', alt: 'A flexible partial denture' },
+    { name: 'case-aligners', file: 'aligner.webp', alt: 'Clear aligner results: crowding, spacing, overjet, overbite, midline and open bite, before and after' },
+  ].map((p) => ({ ...p, crops: { full: p.box || 'whole' }, cases: true, dummy: true, note: CASE_NOTE })),
 ];
 
 function glareOverlay(width, height, { x, y, r, strength }) {
@@ -128,8 +154,9 @@ function glareOverlay(width, height, { x, y, r, strength }) {
 }
 
 async function gradedBase(photo) {
-  const input = path.join(photo.stock ? STOCK_SRC : SRC, photo.file);
+  const input = path.join(photo.cases ? CASES_SRC : photo.stock ? STOCK_SRC : SRC, photo.file);
   const meta = await sharp(input).metadata();
+  if (photo.cases) return sharp(input).rotate().flatten({ background: '#ffffff' }).toBuffer();
   let img = sharp(input).rotate().removeAlpha();
   if (photo.glare) {
     const buf = await img.toBuffer();
@@ -144,15 +171,22 @@ async function gradedBase(photo) {
   return buf;
 }
 
-const manifest = {};
+// `npm run images -- cases` (or stock / holland) re-processes one set and keeps the rest of the manifest.
+const only = process.argv[2];
+const inSet = (p) => !only || (only === 'cases' ? p.cases : only === 'stock' ? p.stock : !p.cases && !p.stock);
+const manifestPath = path.join(root, 'src/data/images.json');
+const manifest = only ? JSON.parse(await readFile(manifestPath, 'utf8')) : {};
 await mkdir(OUT, { recursive: true });
-for (const photo of PHOTOS) {
+for (const photo of PHOTOS.filter(inSet)) {
   const base = await gradedBase(photo);
   const bm = await sharp(base).metadata();
-  const out = photo.stock ? STOCK_OUT : OUT;
+  const out = photo.cases ? CASES_OUT : photo.stock ? STOCK_OUT : OUT;
   await mkdir(out, { recursive: true });
-  manifest[photo.name] = { alt: photo.alt, crops: {}, ...(photo.stock ? { dir: '/images/stock/', dummy: true, note: photo.note, credit: { photographer: photo.credit, unsplashId: photo.id, url: `https://unsplash.com/photos/${photo.id}` } } : {}) };
-  for (const [ratio, def] of Object.entries(photo.crops)) {
+  manifest[photo.name] = { alt: photo.alt, crops: {},
+    ...(photo.stock ? { dir: '/images/stock/', dummy: true, note: photo.note, credit: { photographer: photo.credit, unsplashId: photo.id, url: `https://unsplash.com/photos/${photo.id}` } } : {}),
+    ...(photo.cases ? { dir: '/images/cases/', dummy: true, note: photo.note, source: `assets/images/${photo.file}` } : {}) };
+  for (const [ratio, rawDef] of Object.entries(photo.crops)) {
+    const def = rawDef === 'whole' ? { left: 0, top: 0, width: bm.width, height: bm.height } : rawDef;
     // Focus crops: the largest box of this ratio, centred on the focus point, kept inside the image.
     let box = def;
     if (def.focus) {
@@ -194,5 +228,5 @@ for (const photo of PHOTOS) {
   }
 }
 await mkdir(path.join(root, 'src/data'), { recursive: true });
-await writeFile(path.join(root, 'src/data/images.json'), JSON.stringify(manifest, null, 2) + '\n');
+await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
 console.log('wrote src/data/images.json');
