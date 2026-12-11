@@ -81,11 +81,18 @@ fs.writeFileSync(path.join(tplDir, 'blocks.php'), fs.readFileSync(path.join(tplD
 // Block section templates (one per homepage section; see wp/blocks.json)
 const blocksCfg = JSON.parse(fs.readFileSync(path.join(root, 'wp/blocks.json'), 'utf8'));
 fs.mkdirSync(path.join(tplDir, 'sections'), { recursive: true });
-for (const b of blocksCfg.blocks) {
+for (const b of blocksCfg.blocks.filter((x) => x.partial)) {
   const php = "<?php defined( 'ABSPATH' ) || exit; ?>\n" + finish(compile(expand(root, fs.readFileSync(path.join(root, b.partial), 'utf8'))));
   fs.writeFileSync(path.join(tplDir, 'sections', `${b.name}.php`), php);
 }
 fs.copyFileSync(path.join(root, 'wp/blocks.json'), path.join(theme, 'data/blocks.json'));
+// Legal pages' bundled text → data/legal-<key>.json (seeded into the editor as core blocks)
+for (const key of ['privacy', 'terms']) {
+  const src = fs.readFileSync(path.join(root, `src/templates/legal-${key}.html`), 'utf8');
+  const prose = src.slice(src.indexOf('legal__prose'));
+  const els = [...prose.matchAll(/<(h2|p)>([\s\S]*?)<\/\1>/g)].map((m) => ({ tag: m[1], html: m[2].replace(/\s+/g, ' ').trim() }));
+  fs.writeFileSync(path.join(theme, `data/legal-${key}.json`), JSON.stringify(els, null, 1));
+}
 // Icon sprites for the editor preview (pages print them once in page-start)
 fs.writeFileSync(path.join(tplDir, 'sections', '_sprites.php'), "<?php defined( 'ABSPATH' ) || exit; ?>\n"
   + ['src/icons/glass-icons.svg', 'src/icons/ui-icons.svg'].map((f) => fs.readFileSync(path.join(root, f), 'utf8')).join('\n'));

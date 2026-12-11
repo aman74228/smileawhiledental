@@ -69,6 +69,19 @@
         });
       case 'image':
         return el(ImageField, props);
+      case 'checklist':
+        var sel = Array.isArray(v) ? v : [];
+        return el(c.BaseControl, { label: f.label, help: f.help, id: 'sw-' + f.key, __nextHasNoMarginBottom: true },
+          (cfg.options[f.options] || []).map(function (o) {
+            return el(c.CheckboxControl, {
+              key: o.value, label: o.label, checked: sel.indexOf(o.value) !== -1, __nextHasNoMarginBottom: true,
+              onChange: function (on) {
+                var next = (cfg.options[f.options] || []).map(function (x) { return x.value; })
+                  .filter(function (x) { return x === o.value ? on : sel.indexOf(x) !== -1; });
+                set(next);
+              },
+            });
+          }));
       default:
         return el(c.TextControl, { label: f.label, value: v || '', help: help(f, v), onChange: function (x) { set(clip(x, f.max)); } });
     }
@@ -123,7 +136,7 @@
     var defaults = cfg.defaults[b.name] || {};
     var attributes = {};
     b.fields.forEach(function (f) {
-      attributes[f.key] = { type: f.type === 'items' || f.type === 'tags' ? 'array' : 'string' };
+      attributes[f.key] = { type: f.type === 'items' || f.type === 'tags' || f.type === 'checklist' ? 'array' : 'string' };
       if (f.alt) attributes[f.alt] = { type: 'string' };
     });
 
@@ -181,7 +194,13 @@
                 },
               }, 'Reset section')) : null
           ),
-          el('div', { className: 'sw-block-preview' },
+          b.inner ? el('section', { className: 'section legal' },
+            el('div', { className: 'container legal__grid' },
+              val('notice') ? el('aside', { className: 'legal__notice' }, el('strong', null, 'Sample text. '), val('notice')) : null,
+              el('div', { className: 'prose legal__prose' },
+                val('updated') ? el('p', { className: 'legal__updated' }, val('updated')) : null,
+                el(be.InnerBlocks, { allowedBlocks: ['core/heading', 'core/paragraph', 'core/list', 'core/list-item'], templateLock: false }))))
+          : el('div', { className: 'sw-block-preview' },
             el(SSR, {
               block: 'smileawhile/' + b.name,
               attributes: a,
@@ -190,7 +209,7 @@
             }))
         );
       },
-      save: function () { return null; },
+      save: function () { return b.inner ? el(be.InnerBlocks.Content) : null; },
     });
   });
 })(window.wp, window.SW_BLOCKS);

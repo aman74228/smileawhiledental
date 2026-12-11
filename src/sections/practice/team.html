@@ -1,0 +1,23 @@
+<!-- Meet the team · WP: Team CPT archive -->
+<section class="section section--band team" id="team" aria-labelledby="team-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal>{{content.team.eyebrow}}</p>
+      <h2 class="t-h2" id="team-title" data-reveal>{{content.team.title}}</h2>
+    </div>
+    <ul class="team__grid" role="list">
+      {{#each team.members as m}}
+      <li class="team-card" data-reveal>
+        <div class="team-card__photo" data-dummy="true" data-note="Dummy name/role for this team member">
+          <!-- @picture {{m.photo}} 4x5 class="team-card__img" sizes="(min-width: 1024px) 22vw, (min-width: 768px) 45vw, 90vw" slot="{{m.icon}}|Team portrait: {{m.role}} in scrubs" alt="{{m.name}}, {{m.role}}" -->
+        </div>
+        <div class="team-card__body">
+          <h3 class="team-card__name" data-dummy="true" data-note="Dummy name">{{m.name}}</h3>
+          <p class="team-card__role">{{m.role}}</p>
+          <p class="team-card__bio" data-dummy="true" data-note="Dummy bio">{{m.bio}}</p>
+        </div>
+      </li>
+      {{/each}}
+    </ul>
+  </div>
+</section>

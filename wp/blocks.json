@@ -1,5 +1,5 @@
 {
-  "_readme": "Homepage sections as Gutenberg blocks (smileawhile/<name>). Fields edit src/data/content.json[<name>]; the design comes from <partial>. See docs/wordpress-migration.md.",
+  "_readme": "Page sections as Gutenberg blocks (smileawhile/<name>). Fields edit src/data/content.json[<content or name>] (page-hero: pages.json, service: services.json, legal: content.legal-<page>); the design comes from <partial>. \"pages\" = the block list each page starts with. See docs/wordpress-migration.md.",
   "blocks": [
     {
       "name": "hero",
@@ -536,6 +536,579 @@
           "max": 140
         }
       ]
+    },
+    {
+      "name": "page-hero",
+      "title": "Page header",
+      "icon": "heading",
+      "partial": "src/partials/page-hero.html",
+      "defaultsFrom": "page",
+      "description": "Top of an inner page. The 'On this page' links are fixed. The Google title and description show in search results.",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Small heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "h1",
+          "label": "Page heading",
+          "type": "textarea",
+          "max": 80
+        },
+        {
+          "key": "lede",
+          "label": "Intro",
+          "type": "textarea",
+          "max": 200
+        },
+        {
+          "key": "crumb",
+          "label": "Breadcrumb label",
+          "type": "text",
+          "max": 30
+        },
+        {
+          "key": "seoTitle",
+          "label": "Google title (browser tab)",
+          "type": "text",
+          "max": 70,
+          "help": "About 50–60 characters reads best in search results."
+        },
+        {
+          "key": "seoDescription",
+          "label": "Google description",
+          "type": "textarea",
+          "max": 160,
+          "help": "About 140–160 characters."
+        }
+      ]
+    },
+    {
+      "name": "practice-doctor",
+      "title": "Doctor (full profile)",
+      "icon": "admin-users",
+      "partial": "src/sections/practice/doctor-full.html",
+      "description": "Name, bio and credentials are edited under Team → Doctor profile and Practice details.",
+      "fields": [
+        {
+          "key": "image",
+          "label": "Portrait",
+          "type": "image",
+          "ratio": "portrait",
+          "alt": "imageAlt"
+        },
+        {
+          "key": "eyebrow",
+          "label": "Small heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "role",
+          "label": "Role (shown after the credentials)",
+          "type": "text",
+          "max": 48
+        }
+      ]
+    },
+    {
+      "name": "team",
+      "title": "Team",
+      "icon": "groups",
+      "partial": "src/sections/practice/team.html",
+      "description": "Team members are edited in the Team list in the admin menu.",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Small heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "text",
+          "max": 60
+        }
+      ]
+    },
+    {
+      "name": "gallery",
+      "title": "Office photo gallery",
+      "icon": "format-gallery",
+      "partial": "src/sections/practice/gallery.html",
+      "description": "Five photos in a fixed layout.",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Small heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "intro",
+          "label": "Intro",
+          "type": "textarea",
+          "max": 180
+        },
+        {
+          "key": "image1",
+          "label": "Photo 1",
+          "type": "image",
+          "ratio": "3:2 wide"
+        },
+        {
+          "key": "caption1",
+          "label": "Photo 1 caption",
+          "type": "text",
+          "max": 36
+        },
+        {
+          "key": "image2",
+          "label": "Photo 2",
+          "type": "image",
+          "ratio": "4:5 portrait"
+        },
+        {
+          "key": "caption2",
+          "label": "Photo 2 caption",
+          "type": "text",
+          "max": 36
+        },
+        {
+          "key": "image3",
+          "label": "Photo 3",
+          "type": "image",
+          "ratio": "4:5 portrait"
+        },
+        {
+          "key": "caption3",
+          "label": "Photo 3 caption",
+          "type": "text",
+          "max": 36
+        },
+        {
+          "key": "image4",
+          "label": "Photo 4",
+          "type": "image",
+          "ratio": "4:5 portrait"
+        },
+        {
+          "key": "caption4",
+          "label": "Photo 4 caption",
+          "type": "text",
+          "max": 36
+        },
+        {
+          "key": "image5",
+          "label": "Photo 5",
+          "type": "image",
+          "ratio": "4:5 portrait (wide on desktop)"
+        },
+        {
+          "key": "caption5",
+          "label": "Photo 5 caption",
+          "type": "text",
+          "max": 36
+        }
+      ]
+    },
+    {
+      "name": "directions",
+      "title": "Driving directions (with map)",
+      "icon": "car",
+      "partial": "src/sections/practice/directions.html",
+      "content": "directions",
+      "description": "The address and map link come from Practice details.",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Small heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "step1Label",
+          "label": "Step 1 label",
+          "type": "text",
+          "max": 24
+        },
+        {
+          "key": "step1Text",
+          "label": "Step 1 text",
+          "type": "textarea",
+          "max": 200,
+          "help": "Shown after \"Search for <address>.\""
+        },
+        {
+          "key": "step2Label",
+          "label": "Step 2 label",
+          "type": "text",
+          "max": 24
+        },
+        {
+          "key": "step2Text",
+          "label": "Step 2 text",
+          "type": "textarea",
+          "max": 200
+        },
+        {
+          "key": "step3Label",
+          "label": "Step 3 label",
+          "type": "text",
+          "max": 24
+        },
+        {
+          "key": "step3Text",
+          "label": "Step 3 text",
+          "type": "textarea",
+          "max": 200
+        },
+        {
+          "key": "mapsLink",
+          "label": "Google Maps button text",
+          "type": "text",
+          "max": 40
+        }
+      ]
+    },
+    {
+      "name": "directions-text",
+      "title": "Driving directions (text only)",
+      "icon": "car",
+      "partial": "src/sections/directions/directions-text.html",
+      "content": "directions",
+      "description": "The address and map link come from Practice details.",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Small heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "step1Label",
+          "label": "Step 1 label",
+          "type": "text",
+          "max": 24
+        },
+        {
+          "key": "step1Text",
+          "label": "Step 1 text",
+          "type": "textarea",
+          "max": 200,
+          "help": "Shown after \"Search for <address>.\""
+        },
+        {
+          "key": "step2Label",
+          "label": "Step 2 label",
+          "type": "text",
+          "max": 24
+        },
+        {
+          "key": "step2Text",
+          "label": "Step 2 text",
+          "type": "textarea",
+          "max": 200
+        },
+        {
+          "key": "step3Label",
+          "label": "Step 3 label",
+          "type": "text",
+          "max": 24
+        },
+        {
+          "key": "step3Text",
+          "label": "Step 3 text",
+          "type": "textarea",
+          "max": 200
+        },
+        {
+          "key": "mapsLink",
+          "label": "Google Maps button text",
+          "type": "text",
+          "max": 40
+        }
+      ]
+    },
+    {
+      "name": "hours",
+      "title": "Opening hours",
+      "icon": "clock",
+      "partial": "src/sections/practice/hours.html",
+      "description": "The hours themselves are edited in Practice details.",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Small heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "key": "lede",
+          "label": "Intro",
+          "type": "textarea",
+          "max": 200
+        },
+        {
+          "key": "note",
+          "label": "Note under the hours",
+          "type": "textarea",
+          "max": 240
+        }
+      ]
+    },
+    {
+      "name": "testimonials",
+      "title": "All reviews (with filter)",
+      "icon": "star-filled",
+      "partial": "src/sections/testimonials/testimonials.html",
+      "description": "Reviews and categories are edited in the Reviews list in the admin menu.",
+      "fields": [
+        {
+          "key": "filterLabel",
+          "label": "Filter label",
+          "type": "text",
+          "max": 30
+        },
+        {
+          "key": "allLabel",
+          "label": "\"All\" button text",
+          "type": "text",
+          "max": 12
+        }
+      ]
+    },
+    {
+      "name": "services-hub",
+      "title": "All services (cards)",
+      "icon": "grid-view",
+      "partial": "src/sections/services-hub/services-hub.html",
+      "description": "Each card comes from that service's page (Pages → Services → …).",
+      "fields": [
+        {
+          "key": "explore",
+          "label": "Card link prefix (\"Explore …\")",
+          "type": "text",
+          "max": 16
+        }
+      ]
+    },
+    {
+      "name": "service",
+      "title": "Service details",
+      "icon": "heart",
+      "partial": "src/sections/service/service.html",
+      "defaultsFrom": "service",
+      "description": "Everything on this service page. The service's name and web address are fixed; the header menu and the Services page use the summary.",
+      "fields": [
+        {
+          "key": "summary",
+          "label": "Short summary (menu and Services page)",
+          "type": "textarea",
+          "max": 110
+        },
+        {
+          "key": "seoDescription",
+          "label": "Google description",
+          "type": "textarea",
+          "max": 160
+        },
+        {
+          "key": "intro",
+          "label": "Intro",
+          "type": "textarea",
+          "max": 420
+        },
+        {
+          "key": "notice",
+          "label": "Notice box (leave empty to hide)",
+          "type": "textarea",
+          "max": 320
+        },
+        {
+          "key": "image",
+          "label": "Photo",
+          "type": "image",
+          "ratio": "4:3 landscape"
+        },
+        {
+          "key": "items",
+          "label": "Treatments",
+          "type": "items",
+          "min": 1,
+          "max": 8,
+          "itemLabel": "name",
+          "help": "Between 1 and 8. Each gets its own section and an \"On this page\" link.",
+          "fields": [
+            {
+              "key": "name",
+              "label": "Name",
+              "type": "text",
+              "max": 60
+            },
+            {
+              "key": "text",
+              "label": "Description",
+              "type": "textarea",
+              "max": 360
+            }
+          ]
+        },
+        {
+          "key": "steps",
+          "label": "What to expect",
+          "type": "items",
+          "min": 3,
+          "max": 3,
+          "itemLabel": "title",
+          "help": "Exactly three steps.",
+          "fields": [
+            {
+              "key": "title",
+              "label": "Title",
+              "type": "text",
+              "max": 40
+            },
+            {
+              "key": "text",
+              "label": "Text",
+              "type": "textarea",
+              "max": 200
+            }
+          ]
+        },
+        {
+          "key": "tech",
+          "label": "Technology shown",
+          "type": "checklist",
+          "options": "techIcons",
+          "help": "Pick the equipment used for this service."
+        },
+        {
+          "key": "faqs",
+          "label": "FAQs",
+          "type": "items",
+          "min": 1,
+          "max": 8,
+          "itemLabel": "q",
+          "help": "Also sent to Google as FAQ data.",
+          "fields": [
+            {
+              "key": "q",
+              "label": "Question",
+              "type": "text",
+              "max": 120
+            },
+            {
+              "key": "a",
+              "label": "Answer",
+              "type": "textarea",
+              "max": 500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "legal",
+      "title": "Legal text",
+      "icon": "media-text",
+      "inner": true,
+      "defaultsFrom": "legal",
+      "description": "Edit the text directly on the page: headings, paragraphs and lists.",
+      "fields": [
+        {
+          "key": "notice",
+          "label": "\"Sample text\" notice (leave empty to remove)",
+          "type": "textarea",
+          "max": 300
+        },
+        {
+          "key": "updated",
+          "label": "\"Last updated\" line",
+          "type": "text",
+          "max": 40
+        }
+      ]
     }
-  ]
+  ],
+  "pages": {
+    "home": [
+      "hero",
+      "about",
+      "office",
+      "treatments",
+      "reviews",
+      "technology",
+      "doctor",
+      "tour",
+      "contact",
+      "appointment",
+      "cta"
+    ],
+    "practice": [
+      "page-hero",
+      "practice-doctor",
+      "team",
+      "gallery",
+      "directions",
+      "hours",
+      "cta"
+    ],
+    "services": [
+      "page-hero",
+      "services-hub",
+      "cta"
+    ],
+    "testimonials": [
+      "page-hero",
+      "testimonials",
+      "cta"
+    ],
+    "contact": [
+      "page-hero",
+      "appointment",
+      "contact",
+      "directions-text"
+    ],
+    "privacy": [
+      "page-hero",
+      "legal"
+    ],
+    "terms": [
+      "page-hero",
+      "legal"
+    ],
+    "service": [
+      "service",
+      "cta"
+    ]
+  }
 }

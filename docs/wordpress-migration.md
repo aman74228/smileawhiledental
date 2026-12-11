@@ -12,25 +12,33 @@
 > | Team members and photos | **Team** | Our Practice page |
 > | Doctor introduction, bio, credentials | **Team → Doctor profile** | homepage, Our Practice page |
 > | Homepage text and photos, section order | **Pages → Home** (11 "Smileawhile sections" blocks) | homepage |
+> | Page headings, intro lines, Google title/description | **Page header** block at the top of each inner page | that page |
+> | Our Practice: doctor photo, team intro, gallery (5 photos + captions), directions, hours text | **Pages → Our Practice** | Our Practice |
+> | Services hub, Testimonials, Contact section text | **Pages → Services / Testimonials / Contact** | those pages |
+> | Each service: summary, intro, photo, treatments, 3 steps, technology used, FAQs (+ FAQ schema) | **Pages → Services → (service)**, "Service details" block | service page, Services hub card, header menu |
+> | Privacy and Terms wording, "sample text" notice, last-updated line | **Pages → Privacy / Terms** (text edited directly on the page) | those pages |
 > | Photo cropping | Media Library → image → **Focus point** | any photo picked in WordPress |
 >
 > **How it works.** `scripts/wp/compile.mjs` compiles the same HTML templates the static build uses into
 > PHP (`templates/*.php`); `inc/runtime.php` renders them with data where WordPress values override the
-> bundled defaults (`src/data/*.json`). Homepage sections are dynamic blocks (`wp/blocks.json` lists each
-> block's fields, limits and item counts; defaults live in `src/data/content.json`). The design, markup
+> bundled defaults (`src/data/*.json`). Page sections are dynamic blocks (`wp/blocks.json` lists each
+> block's fields, limits and item counts, and `"pages"` the blocks each page starts with; defaults live in
+> `src/data/content.json`, `pages.json` and `services.json`). On first admin visit after a theme upload, any
+> designed page that is still empty gets its starting blocks (pages with content are never touched). A page
+> without blocks still renders the compiled template, so removing all blocks falls back to the default. The design, markup
 > and motion stay in the repo; the client edits words, photos, lists and order, not styling.
 >
 > **Proof it's identical:** `php scripts/wp/identity-test.php --saved` renders every route against
-> stubbed WordPress (with settings saved unchanged, Reviews/Team seeded, and the homepage built from
+> stubbed WordPress (with settings saved unchanged, Reviews/Team seeded, and every page built from its
 > blocks, untouched and re-saved) and compares with `dist/`. Run it after any template change.
 >
 > **Design or code changes:** edit the repo, run `npm run wp-theme` and the identity test, then upload the
 > zip in Appearance → Themes → Add New → Upload ("Replace current with uploaded"). Content entered in
 > wp-admin is kept. Don't edit theme files on the server; they're overwritten on the next upload.
 >
-> **Not yet editable in wp-admin:** the inner pages' copy (Our Practice intro, Services pages, Privacy,
-> Terms), the technology list on service pages, and the appointment form's reason list. These still come
-> from the repo; the same block approach extends to them.
+> **Not yet editable in wp-admin:** the appointment form's reason list, the 404 page, and the service
+> pages' names and web addresses (fixed, since the menu and schema depend on them). These still come
+> from the repo.
 >
 > The sections below were the original hand-porting plan; keep them for reference.
 

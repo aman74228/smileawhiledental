@@ -1,0 +1,30 @@
+<!-- Meet Dr. Patel (full bio) · WP: Team CPT single (doctor) -->
+<section class="section practice-doctor" id="doctor" aria-labelledby="doctor-title" data-doctor>
+  <div class="container doctor__grid">
+    <figure class="doctor__figure">
+      <div class="doctor__media" data-reveal-media>
+        <!-- @picture {{content.practice-doctor.image}} portrait class="doctor__img" sizes="(min-width: 1024px) 38vw, (min-width: 768px) 60vw, 90vw" alt="{{content.practice-doctor.imageAlt}}" -->
+      </div>
+    </figure>
+    <div class="doctor__content">
+      <p class="eyebrow" data-reveal>{{content.practice-doctor.eyebrow}}</p>
+      <h2 class="t-h1 doctor__name" id="doctor-title" data-reveal>{{team.doctor.name}}</h2>
+      <p class="doctor__role" data-reveal data-dummy="true" data-note="Confirm credential (DMD vs DDS)">{{site.doctor.credentials}} · {{content.practice-doctor.role}}</p>
+      <div class="prose doctor__prose" data-reveal data-dummy="true" data-note="Dummy bio: replace with Dr. Patel's own">
+        <p class="t-body-lg">{{team.doctor.lede}}</p>
+        {{#each team.doctor.bio as para}}<p>{{para}}</p>{{/each}}
+      </div>
+      <ul class="doctor__creds" role="list" aria-label="Credentials" data-reveal data-dummy="true" data-note="Dummy credentials: confirm each">
+        {{#each team.doctor.credentials as c}}
+        <li><svg class="doctor__tick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="m6 10.3 2.6 2.6L14.2 7.4"/></svg><span>{{c}}</span></li>
+        {{/each}}
+      </ul>
+      <div class="doctor__ctas" data-reveal>
+        <a class="btn btn--primary" href="{{bookHref}}" data-magnetic>
+          <span class="btn__label">Book with {{team.doctor.name}}</span>
+          <span class="btn__arrow" aria-hidden="true"><svg><use href="#ui-arrow"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

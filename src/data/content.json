@@ -206,5 +206,68 @@
   "cta": {
     "title": "Ready for a smile you love to show?",
     "text": "Book a relaxed first visit. We'll listen first, then explain everything clearly."
+  },
+  "practice-doctor": {
+    "image": "dr-patel-reception",
+    "imageAlt": "Dr. Patel at the practice's reception desk",
+    "eyebrow": "Meet the doctor",
+    "role": "Family & cosmetic dentist"
+  },
+  "team": {
+    "eyebrow": "Meet the team",
+    "title": "The friendly faces behind your visit"
+  },
+  "gallery": {
+    "eyebrow": "Office tour",
+    "title": "Take a look around",
+    "intro": "A converted family home on Holland Road: bright, quiet and designed to feel calm from the moment you arrive.",
+    "image1": "exterior-front",
+    "caption1": "Arriving on Holland Road",
+    "image2": "interior-treatment",
+    "caption2": "Treatment room",
+    "image3": "interior-consult",
+    "caption3": "Relaxed consultations",
+    "image4": "interior-technology",
+    "caption4": "Digital imaging",
+    "image5": "interior-xray",
+    "caption5": "X-ray review"
+  },
+  "directions": {
+    "eyebrow": "Driving directions",
+    "title": "Getting here",
+    "step1Label": "By GPS",
+    "step1Text": "The practice is a brick-and-siding family home with our sign at the end of the driveway.",
+    "step2Label": "Parking",
+    "step2Text": "Free parking in the driveway right outside the front door, with extra space alongside the building.",
+    "step3Label": "Accessibility",
+    "step3Text": "Let us know when you book if you'd like help getting in. We'll make sure the space nearest the door is free for you.",
+    "mapsLink": "Open directions in Google Maps"
+  },
+  "hours": {
+    "eyebrow": "Hours",
+    "title": "When we're open",
+    "lede": "Appointments are available during the hours below. Urgent tooth pain? Call during office hours and we'll prioritize you.",
+    "note": "We don't offer after-hours emergency care. If you have severe swelling, trouble breathing or uncontrolled bleeding outside office hours, go to your nearest emergency room or call 911."
+  },
+  "testimonials": {
+    "filterLabel": "Filter by treatment",
+    "allLabel": "All"
+  },
+  "services-hub": {
+    "explore": "Explore"
+  },
+  "legal-privacy": {
+    "label": "Privacy policy",
+    "notice": "This page shows placeholder wording for design review only. It isn't legal advice and must be replaced with the practice's reviewed policy before launch.",
+    "updated": "Last updated: November 2026",
+    "noticeNote": "Sample legal text: replace with a reviewed policy",
+    "proseNote": "Sample privacy policy"
+  },
+  "legal-terms": {
+    "label": "Terms of use",
+    "notice": "This page shows placeholder wording for design review only. It isn't legal advice and must be replaced with the practice's reviewed terms before launch.",
+    "updated": "Last updated: November 2026",
+    "noticeNote": "Sample legal text: replace with reviewed terms",
+    "proseNote": "Sample terms of use"
   }
 }

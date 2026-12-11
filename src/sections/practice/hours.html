@@ -1,0 +1,18 @@
+<!-- Hours -->
+<section class="section hours" id="hours" aria-labelledby="hours-title">
+  <div class="container hours__grid">
+    <div>
+      <p class="eyebrow" data-reveal>{{content.hours.eyebrow}}</p>
+      <h2 class="t-h2" id="hours-title" data-reveal>{{content.hours.title}}</h2>
+      <p class="t-body-lg hours__lede" data-reveal>{{content.hours.lede}}</p>
+    </div>
+    <div class="hours-card" data-reveal data-hours-scope>
+      <p class="open-status" data-open-status hidden><span class="open-status__dot" aria-hidden="true"></span><span data-open-status-text></span></p>
+      <dl class="hours-list hours-list--lg t-num" data-dummy="true" data-note="Dummy hours: replace with the real opening hours" data-hours='{{@json site.hours.days}}'>
+        {{#each site.hours.days as d}}<div class="hours-list__row"><dt>{{d.label}}</dt><dd>{{d.display}}</dd></div>{{/each}}
+      </dl>
+      <p class="hours-card__note">{{content.hours.note}}</p>
+      <a class="link hours-card__call t-num" href="tel:{{site.phone.tel}}">Call {{site.phone.display}}</a>
+    </div>
+  </div>
+</section>

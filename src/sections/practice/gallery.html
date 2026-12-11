@@ -1,0 +1,34 @@
+<!-- Office tour (gallery) · WP: ACF gallery -->
+<section class="section gallery" id="office-tour" aria-labelledby="gallery-title">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow" data-reveal>{{content.gallery.eyebrow}}</p>
+        <h2 class="t-h2" id="gallery-title" data-reveal>{{content.gallery.title}}</h2>
+      </div>
+      <p class="t-body-lg" data-reveal>{{content.gallery.intro}}</p>
+    </div>
+    <div class="gallery__grid">
+      <figure class="gallery__item gallery__item--wide" data-reveal-media>
+        <!-- @picture {{content.gallery.image1}} 3x2 class="gallery__img" sizes="(min-width: 1024px) 60vw, 100vw" -->
+        <figcaption class="gallery__cap">{{content.gallery.caption1}}</figcaption>
+      </figure>
+      <figure class="gallery__item" data-reveal-media>
+        <!-- @picture {{content.gallery.image2}} 4x5 class="gallery__img" sizes="(min-width: 1024px) 30vw, 100vw" slot="gi-general|Interior: treatment room" -->
+        <figcaption class="gallery__cap">{{content.gallery.caption2}}</figcaption>
+      </figure>
+      <figure class="gallery__item" data-reveal-media>
+        <!-- @picture {{content.gallery.image3}} 4x5 class="gallery__img" sizes="(min-width: 1024px) 30vw, 100vw" slot="gi-cosmetic|Consultation" -->
+        <figcaption class="gallery__cap">{{content.gallery.caption3}}</figcaption>
+      </figure>
+      <figure class="gallery__item" data-reveal-media>
+        <!-- @picture {{content.gallery.image4}} 4x5 class="gallery__img" sizes="(min-width: 1024px) 30vw, 100vw" slot="gi-camera|Digital imaging" -->
+        <figcaption class="gallery__cap">{{content.gallery.caption4}}</figcaption>
+      </figure>
+      <figure class="gallery__item gallery__item--wide" data-reveal-media>
+        <!-- @picture {{content.gallery.image5}} 4x5 class="gallery__img" sizes="(min-width: 1024px) 30vw, 100vw" slot="gi-cbct|X-ray review" art="3x2|(min-width: 48rem) and (max-width: 63.99rem)|100vw" -->
+        <figcaption class="gallery__cap">{{content.gallery.caption5}}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
